@@ -1,1 +1,25 @@
-IyBOb3Rpb24g4oaUIE9wZW5DbGF3IFN5bmMKClN5bmMgeW91ciBOb3Rpb24gZGF0YWJhc2Ugd2l0aCBPcGVuQ2xhdyBBSSBhZ2VudHMgdG8gY3JlYXRlIGEgcG93ZXJmdWwgIkFJIGJyYWluIiBmb3IgeW91ciBwcm9qZWN0cy4KCiMjIEhvdyBJdCBXb3JrcwpgYGAKTm90aW9uIERhdGFiYXNlIOKGkiBuOG4gV2ViaG9vayDihpIgT3BlbkNsYXcgQUkgQWdlbnQg4oaSIG44biDihpIgTm90aW9uIFVwZGF0ZQpgYGAKCiMjIEZlYXR1cmVzCi0gUHVsbCBOb3Rpb24gaXRlbXMg4oaSIE9wZW5DbGF3IGZvciBBSSBhbmFseXNpcwotIEFJLXBvd2VyZWQgdGFnZ2luZywgY2F0ZWdvcml6YXRpb24sIHByaW9yaXR5IHNjb3JpbmcKLSBBdXRvLXJlcGx5IHRvIE5vdGlvbiBjb21tZW50cwotIERhaWx5IGRpZ2VzdCBnZW5lcmF0aW9uIGludG8gTm90aW9uIHBhZ2VzCgojIyBTZXR1cAoxLiBDcmVhdGUgYSBOb3Rpb24gaW50ZWdyYXRpb24gYXQgaHR0cHM6Ly93d3cubm90aW9uLnNvL215LWludGVncmF0aW9ucwoyLiBTaGFyZSB5b3VyIGRhdGFiYXNlIHdpdGggdGhlIGludGVncmF0aW9uCjMuIEltcG9ydCB0aGUgbjhuIHdvcmtmbG93OiBgbjhuLW5vdGlvbi1zeW5jLmpzb25gCjQuIFNldCBlbnZpcm9ubWVudCB2YXJpYWJsZXM6IGBOT1RJT05fVE9LRU5gLCBgTk9USU9OX0RBVEFCQVNFX0lEYAoKIyMgbjhuIFdvcmtmbG93CmBgYGpzb24KLy8gU2VlIG44bi1ub3Rpb24tc3luYy5qc29uIGZvciBmdWxsIHdvcmtmbG93CmBgYAo=
+# Notion ↔ OpenClaw Sync
+
+Sync your Notion database with OpenClaw AI agents to create a powerful "AI brain" for your projects.
+
+## How It Works
+```
+Notion Database → n8n Webhook → OpenClaw AI Agent → n8n → Notion Update
+```
+
+## Features
+- Pull Notion items → OpenClaw for AI analysis
+- AI-powered tagging, categorization, priority scoring
+- Auto-reply to Notion comments
+- Daily digest generation into Notion pages
+
+## Setup
+1. Create a Notion integration at https://www.notion.so/my-integrations
+2. Share your database with the integration
+3. Import the n8n workflow: `n8n-notion-sync.json`
+4. Set environment variables: `NOTION_TOKEN`, `NOTION_DATABASE_ID`
+
+## n8n Workflow
+```json
+// See n8n-notion-sync.json for full workflow
+```

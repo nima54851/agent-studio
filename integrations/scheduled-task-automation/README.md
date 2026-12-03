@@ -1,1 +1,84 @@
-IyBTY2hlZHVsZWQgVGFzayBBdXRvbWF0aW9uIEludGVncmF0aW9uCgpuOG4gd29ya2Zsb3cgKyBQeXRob24g6ISa5pys77yM55So5LqO6Leo5bmz5Y+w55qE5a6a5pe25Lu75Yqh6Ieq5Yqo5YyW44CCCgojIyDmlofku7bor7TmmI4KCi0gYG44bi1zY2hlZHVsZWQtd29ya2Zsb3cuanNvbmAg4oCUIG44biDlrprml7bku7vliqHlt6XkvZzmtYEKLSBgc2NoZWR1bGVyX3J1bm5lci5weWAg4oCUIFB5dGhvbiDosIPluqblmajlhaXlj6PohJrmnKwKLSBgZGlzdHJpYnV0ZWRfbG9jay5weWAg4oCUIFJlZGlzIOWIhuW4g+W8j+mUgeWunueOsAotIGBoZWFsdGhfbW9uaXRvci5weWAg4oCUIOWumuaXtuWBpeW6t+ajgOafpeiEmuacrAoKIyMg5b+r6YCf5ZCv5YqoCgpgYGBiYXNoCiMgMS4g5a+85YWlIG44biB3b3JrZmxvdwpjdXJsIC1YIFBPU1QgaHR0cDovL2xvY2FsaG9zdDo1Njc4L3dlYmhvb2svc2NoZWR1bGVkLXRhc2sgXAogIC1IICJDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24iIFwKICAtZCBAbjhuLXNjaGVkdWxlZC13b3JrZmxvdy5qc29uCgojIDIuIOi/kOihjCBQeXRob24g6LCD5bqm5Zmo77yI54us56uL5LqOIG44bu+8iQpweXRob24zIHNjaGVkdWxlcl9ydW5uZXIucHkKCiMgMy4g6L+Q6KGM5YGl5bq35qOA5p+l77yI5q+P5bCP5pe25omn6KGM77yJCnB5dGhvbjMgaGVhbHRoX21vbml0b3IucHkgJgpgYGAKCiMjIOmihOe9ruiwg+W6puS7u+WKoQoKfCDku7vliqEgfCDpopHnjocgfCDor7TmmI4gfAp8LS0tLS0tfC0tLS0tLXwtLS0tLS18CnwgR2l0SHViIOi/kOiQpeaKpeWRiiB8IOavj+WkqSAwOTowMCB8IFN0YXIvRm9yay9Jc3N1ZSDnu5/orqHkuIrmiqUgfAp8IOWBpeW6t+ajgOafpSB8IOavjyAzMCDliIbpkp8gfCBuOG4vT3BlbkNsYXcg5pyN5Yqh54q25oCBIHwKfCDmlbDmja7lupPlpIfku70gfCDmr4/lpKkgMDM6MDAgfCBQb3N0Z3JlU1FMIOWinumHj+Wkh+S7vSB8Cnwg5pel5b+X5riF55CGIHwg5q+P5ZGo5LiAIDAwOjAwIHwg5riF55CGIDcg5aSp5YmN5pel5b+XIHwKfCDkvp3otZbmo4Dmn6UgfCDmr4/lkajkuIkgMDk6MDAgfCDmo4Dmn6UgcGlwL25wbSDmm7TmlrDnmoQgfAoKIyMgbjhuIFdvcmtmbG93IOWumuaXtuinpuWPkemFjee9rgoKYGBganNvbgp7CiAgInRyaWdnZXIiOiB7CiAgICAidHlwZSI6ICJjcm9uIiwKICAgICJjb25maWciOiB7CiAgICAgICJob3VyIjogOSwKICAgICAgIm1pbnV0ZSI6IDAKICAgIH0KICB9Cn0KYGBgCgrkv67mlLkgYG44bi1zY2hlZHVsZWQtd29ya2Zsb3cuanNvbmAg5Lit55qEIGNyb24g6YWN572u5Y+v6Ieq5a6a5LmJ6Kem5Y+R5pe26Ze044CCCgojIyDlgaXlurfmo4Dmn6XphY3nva7vvIhoZWFsdGhfbW9uaXRvci5wee+8iQoKYGBgcHl0aG9uCiMg6YWN572u5qOA5p+l6aG5CkhFQUxUSF9DSEVDS1MgPSB7CiAgICAibjhuIjogImh0dHA6Ly9sb2NhbGhvc3Q6NTY3OCIsCiAgICAib3BlbmNsYXciOiAiaHR0cDovL2xvY2FsaG9zdDoxODQzMiIsCiAgICAiZ2l0aHViX2FwaSI6ICJodHRwczovL2FwaS5naXRodWIuY29tIiwKICAgICJwb3N0Z3JlcyI6ICJsb2NhbGhvc3Q6NTQzMiIKfQoKIyDlkYrorabpmIjlgLwKQUxFUlRfVEhSRVNIT0xEUyA9IHsKICAgICJyZXNwb25zZV90aW1lX21zIjogMzAwMCwKICAgICJmYWlsZWRfY2hlY2tzIjogMwp9CmBgYAoKIyMg5pel5b+X6L6T5Ye6CgpgYGAKWzIwMjYtMDctMDMgMDk6MDA6MDBdIFNjaGVkdWxlciBzdGFydGVkClsyMDI2LTA3LTAzIDA5OjAwOjAxXSBUYXNrOiBkYWlseV9yZXBvcnQg4oCUIGFjcXVpcmVkIGxvY2sKWzIwMjYtMDctMDMgMDk6MDA6MDVdIFRhc2s6IGRhaWx5X3JlcG9ydCDigJQgU1VDQ0VTUwpbMjAyNi0wNy0wMyAwOTowMDowNV0gVGFzazogZGFpbHlfcmVwb3J0IOKAlCByZWxlYXNlZCBsb2NrClsyMDI2LTA3LTAzIDA5OjMwOjAwXSBUYXNrOiBoZWFsdGhfY2hlY2sg4oCUIGFjcXVpcmVkIGxvY2sKWzIwMjYtMDctMDMgMDk6MzA6MDJdIFRhc2s6IGhlYWx0aF9jaGVjayDigJQgU1VDQ0VTUyAoYWxsIHNlcnZpY2VzIE9LKQpgYGAKCi0tLQoKKuatpOmbhuaIkOaooeWdl+S4uiBPcGVuQ2xhdyBBZ2VudCBTdHVkaW8g55qE5LiA6YOo5YiGKgo=
+# Scheduled Task Automation Integration
+
+n8n workflow + Python 脚本，用于跨平台的定时任务自动化。
+
+## 文件说明
+
+- `n8n-scheduled-workflow.json` — n8n 定时任务工作流
+- `scheduler_runner.py` — Python 调度器入口脚本
+- `distributed_lock.py` — Redis 分布式锁实现
+- `health_monitor.py` — 定时健康检查脚本
+
+## 快速启动
+
+```bash
+# 1. 导入 n8n workflow
+curl -X POST http://localhost:5678/webhook/scheduled-task \
+  -H "Content-Type: application/json" \
+  -d @n8n-scheduled-workflow.json
+
+# 2. 运行 Python 调度器（独立于 n8n）
+python3 scheduler_runner.py
+
+# 3. 运行健康检查（每小时执行）
+python3 health_monitor.py &
+```
+
+## 预置调度任务
+
+| 任务 | 频率 | 说明 |
+|------|------|------|
+| GitHub 运营报告 | 每天 09:00 | Star/Fork/Issue 统计上报 |
+| 健康检查 | 每 30 分钟 | n8n/OpenClaw 服务状态 |
+| 数据库备份 | 每天 03:00 | PostgreSQL 增量备份 |
+| 日志清理 | 每周一 00:00 | 清理 7 天前日志 |
+| 依赖检查 | 每周三 09:00 | 检查 pip/npm 更新的 |
+
+## n8n Workflow 定时触发配置
+
+```json
+{
+  "trigger": {
+    "type": "cron",
+    "config": {
+      "hour": 9,
+      "minute": 0
+    }
+  }
+}
+```
+
+修改 `n8n-scheduled-workflow.json` 中的 cron 配置可自定义触发时间。
+
+## 健康检查配置（health_monitor.py）
+
+```python
+# 配置检查项
+HEALTH_CHECKS = {
+    "n8n": "http://localhost:5678",
+    "openclaw": "http://localhost:18432",
+    "github_api": "https://api.github.com",
+    "postgres": "localhost:5432"
+}
+
+# 告警阈值
+ALERT_THRESHOLDS = {
+    "response_time_ms": 3000,
+    "failed_checks": 3
+}
+```
+
+## 日志输出
+
+```
+[2026-07-03 09:00:00] Scheduler started
+[2026-07-03 09:00:01] Task: daily_report — acquired lock
+[2026-07-03 09:00:05] Task: daily_report — SUCCESS
+[2026-07-03 09:00:05] Task: daily_report — released lock
+[2026-07-03 09:30:00] Task: health_check — acquired lock
+[2026-07-03 09:30:02] Task: health_check — SUCCESS (all services OK)
+```
+
+---
+
+*此集成模块为 OpenClaw Agent Studio 的一部分*

@@ -1,1 +1,67 @@
-IyBWb2ljZSBBSSBBdXRvbWF0aW9uIEludGVncmF0aW9uCgpuOG4gd29ya2Zsb3cgKyDphY3nva7mlofku7bvvIznlKjkuo7mnoTlu7rlrozmlbTnmoTor63pn7MgQUkg6Ieq5Yqo5YyW566h6YGT44CCCgojIyDmlofku7bor7TmmI4KCi0gYG44bi12b2ljZS1waXBlbGluZS5qc29uYCDigJQg5a6M5pW055qE6K+t6Z+zIEFJIOW3peS9nOa1gQotIGB3aGlzcGVyX2NvbmZpZy5qc29uYCDigJQgV2hpc3BlciBBUEkg6YWN572uCi0gYHR0c19jb25maWcuanNvbmAg4oCUIEVsZXZlbkxhYnMgVFRTIOmFjee9rgotIGB2b2ljZV9zZXJ2ZXIucHlgIOKAlCDmnKzlnLDor63pn7MgSFRUUCDmnI3liqHlmagKCiMjIOW/q+mAn+WQr+WKqAoKYGBgYmFzaAojIDEuIOmFjee9rueOr+Wig+WPmOmHjwpjcCB3aGlzcGVyX2NvbmZpZy5qc29uLmV4YW1wbGUgd2hpc3Blcl9jb25maWcuanNvbgojIOe8lui+kSB3aGlzcGVyX2NvbmZpZy5qc29uIOWhq+WFpeS9oOeahCBBUEkgS2V5CgojIDIuIOmFjee9riBUVFMKY3AgdHRzX2NvbmZpZy5qc29uLmV4YW1wbGUgdHRzX2NvbmZpZy5qc29uCiMg57yW6L6RIHR0c19jb25maWcuanNvbiDloavlhaUgRWxldmVuTGFicyBBUEkgS2V5IOWSjCBWb2ljZSBJRAoKIyAzLiDlr7zlhaUgbjhuIHdvcmtmbG93CmN1cmwgLVggUE9TVCBodHRwOi8vbG9jYWxob3N0OjU2Nzgvd2ViaG9vay92b2ljZS1waXBlbGluZSBcCiAgLUggIkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbiIgXAogIC1kIEBuOG4tdm9pY2UtcGlwZWxpbmUuanNvbgoKIyA0LiDlkK/liqjor63pn7PmnI3liqHlmagKcHl0aG9uMyB2b2ljZV9zZXJ2ZXIucHkgLS1wb3J0IDgwODAKCiMgNS4g5rWL6K+VCmN1cmwgLVggUE9TVCBodHRwOi8vbG9jYWxob3N0OjgwODAvdHJhbnNjcmliZSBcCiAgLUYgImF1ZGlvPUB0ZXN0X2F1ZGlvLndhdiIKYGBgCgojIyDlt6XkvZzmtYHoioLngrnor7TmmI4KCjEuICoqV2ViaG9vayoqIOKAlCDmjqXmlLbor63pn7PovpPlhaXvvIh3YXYvbXAzL29nZ++8iQoyLiAqKldoaXNwZXIgU1RUKiog4oCUIOiwg+eUqCBPcGVuQUkgV2hpc3BlciDovazmloflrZcKMy4gKipJbnRlbnQgQ2xhc3NpZmllcioqIOKAlCBHUFQtNG8g5oSP5Zu+5YiG57G7CjQuICoqVGFzayBSb3V0ZXIqKiDigJQg5qC55o2u5oSP5Zu+6Lev55Sx5Yiw5LiN5ZCM5aSE55CG6IqC54K5CjUuICoqRXhlY3V0ZSBBY3Rpb24qKiDigJQg5omn6KGM5a+55bqU5Lu75Yqh77yI5p+l6K+iL+aTjeS9nC/ovazkurrlt6XvvIkKNi4gKipUVFMgR2VuZXJhdG9yKiog4oCUIEVsZXZlbkxhYnMg6K+t6Z+z5ZCI5oiQCjcuICoqUmVzcG9uc2UqKiDigJQg6L+U5Zue6Z+z6aKR5rWB57uZ55So5oi3CgojIyDmlK/mjIHnmoTmhI/lm77nsbvlnosKCi0gYHF1ZXJ5YCDigJQg5p+l6K+i57G76Zeu6aKY77yI5aSp5rCU44CB55m+56eR44CB5pWw5o2u5p+l6K+i77yJCi0gYGV4ZWN1dGVgIOKAlCDmk43kvZznsbvmjIfku6TvvIjlvIDlhbPnga/jgIHlj5Hmtojmga/jgIHliJvlu7rku7vliqHvvIkKLSBgY29tcGxhaW50YCDigJQg5oqV6K+J5bu66K6uIOKGkiDovazlt6XljZXns7vnu58KLSBgdHJhbnNmZXJfaHVtYW5gIOKAlCDovazkurrlt6XlrqLmnI0KLSBgdW5rbm93bmAg4oCUIOaXoOazleivhuWIqyDihpIg56S86LKM5byV5a+8CgojIyDmtYvor5XnlKjkvosKCmBgYGJhc2gKIyDmtYvor5Xor63pn7PovazmloflrZcKcHl0aG9uMyB2b2ljZV9zZXJ2ZXIucHkgdGVzdCAtLWF1ZGlvIHNhbXBsZXMvdGVzdC53YXYKCiMg5rWL6K+V5a6M5pW0566h6YGTCmN1cmwgLVggUE9TVCBodHRwOi8vbG9jYWxob3N0OjU2Nzgvd2ViaG9vay92b2ljZS1waXBlbGluZSBcCiAgLUYgImF1ZGlvPUBzYW1wbGVzL3Rlc3Qud2F2IgpgYGAKCi0tLQoKKuatpOmbhuaIkOaooeWdl+S4uiBPcGVuQ2xhdyBBZ2VudCBTdHVkaW8g55qE5LiA6YOo5YiGKgo=
+# Voice AI Automation Integration
+
+n8n workflow + 配置文件，用于构建完整的语音 AI 自动化管道。
+
+## 文件说明
+
+- `n8n-voice-pipeline.json` — 完整的语音 AI 工作流
+- `whisper_config.json` — Whisper API 配置
+- `tts_config.json` — ElevenLabs TTS 配置
+- `voice_server.py` — 本地语音 HTTP 服务器
+
+## 快速启动
+
+```bash
+# 1. 配置环境变量
+cp whisper_config.json.example whisper_config.json
+# 编辑 whisper_config.json 填入你的 API Key
+
+# 2. 配置 TTS
+cp tts_config.json.example tts_config.json
+# 编辑 tts_config.json 填入 ElevenLabs API Key 和 Voice ID
+
+# 3. 导入 n8n workflow
+curl -X POST http://localhost:5678/webhook/voice-pipeline \
+  -H "Content-Type: application/json" \
+  -d @n8n-voice-pipeline.json
+
+# 4. 启动语音服务器
+python3 voice_server.py --port 8080
+
+# 5. 测试
+curl -X POST http://localhost:8080/transcribe \
+  -F "audio=@test_audio.wav"
+```
+
+## 工作流节点说明
+
+1. **Webhook** — 接收语音输入（wav/mp3/ogg）
+2. **Whisper STT** — 调用 OpenAI Whisper 转文字
+3. **Intent Classifier** — GPT-4o 意图分类
+4. **Task Router** — 根据意图路由到不同处理节点
+5. **Execute Action** — 执行对应任务（查询/操作/转人工）
+6. **TTS Generator** — ElevenLabs 语音合成
+7. **Response** — 返回音频流给用户
+
+## 支持的意图类型
+
+- `query` — 查询类问题（天气、百科、数据查询）
+- `execute` — 操作类指令（开关灯、发消息、创建任务）
+- `complaint` — 投诉建议 → 转工单系统
+- `transfer_human` — 转人工客服
+- `unknown` — 无法识别 → 礼貌引导
+
+## 测试用例
+
+```bash
+# 测试语音转文字
+python3 voice_server.py test --audio samples/test.wav
+
+# 测试完整管道
+curl -X POST http://localhost:5678/webhook/voice-pipeline \
+  -F "audio=@samples/test.wav"
+```
+
+---
+
+*此集成模块为 OpenClaw Agent Studio 的一部分*

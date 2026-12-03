@@ -1,1 +1,15 @@
-IyBBL0IgVGVzdGluZyBXb3JrZmxvdyBTa2lsbAoKQ3JlYXRlIGFuZCBydW4gQS9CIHRlc3RzIGZvciBuOG4gd29ya2Zsb3dzIGFuZCBPcGVuQ2xhdyBhZ2VudCBwcm9tcHRzLiBBdXRvbWF0aWNhbGx5IG1lYXN1cmUgd2hpY2ggdmFyaWFudCBwZXJmb3JtcyBiZXR0ZXIuCgojIyBDb25jZXB0CjEuIERlZmluZSB0d28gdmFyaWFudHMgb2YgYSB3b3JrZmxvdy9wcm9tcHQKMi4gUm91dGUgdHJhZmZpYyB0byBlYWNoIHZhcmlhbnQgKDUwLzUwIG9yIGN1c3RvbSByYXRpbykKMy4gQ29sbGVjdCBtZXRyaWNzIChzdWNjZXNzIHJhdGUsIHJlc3BvbnNlIHRpbWUsIHVzZXIgcmF0aW5nKQo0LiBTdGF0aXN0aWNhbCBzaWduaWZpY2FuY2UgdGVzdAo1LiBBdXRvLXNlbGVjdCB3aW5uZXIKCiMjIFVzYWdlCmBgYGJhc2gKcHl0aG9uMyBhYl90ZXN0ZXIucHkgLS12YXJpYW50cyB2YXJpYW50X2EuanNvbiB2YXJpYW50X2IuanNvbiAtLW1ldHJpYyBzdWNjZXNzX3JhdGUgLS10aHJlc2hvbGQgMC45NQpgYGAK
+# A/B Testing Workflow Skill
+
+Create and run A/B tests for n8n workflows and OpenClaw agent prompts. Automatically measure which variant performs better.
+
+## Concept
+1. Define two variants of a workflow/prompt
+2. Route traffic to each variant (50/50 or custom ratio)
+3. Collect metrics (success rate, response time, user rating)
+4. Statistical significance test
+5. Auto-select winner
+
+## Usage
+```bash
+python3 ab_tester.py --variants variant_a.json variant_b.json --metric success_rate --threshold 0.95
+```

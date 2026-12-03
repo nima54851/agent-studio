@@ -1,1 +1,49 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiIKQS9CIFRlc3RpbmcgRnJhbWV3b3JrIGZvciBuOG4gV29ya2Zsb3dzICYgT3BlbkNsYXcgUHJvbXB0cwoiIiIKaW1wb3J0IGpzb24sIHJhbmRvbSwgdGltZSwgb3MsIGFyZ3BhcnNlLCBzdGF0aXN0aWNzCmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRhdGV0aW1lCgpjbGFzcyBBQlRlc3Q6CiAgICBkZWYgX19pbml0X18oc2VsZiwgbmFtZSwgdmFyaWFudHMpOgogICAgICAgIHNlbGYubmFtZSA9IG5hbWUKICAgICAgICBzZWxmLnZhcmlhbnRzID0ge2s6IHsiZGF0YSI6IHYsICJ2aWV3cyI6IDAsICJzdWNjZXNzZXMiOiAwLCAibGF0ZW5jaWVzIjogW119IGZvciBrLCB2IGluIHZhcmlhbnRzLml0ZW1zKCl9CiAgICAgICAgc2VsZi5zdGFydGVkID0gZGF0ZXRpbWUubm93KCkuaXNvZm9ybWF0KCkKCiAgICBkZWYgc2VsZWN0X3ZhcmlhbnQoc2VsZik6CiAgICAgICAga2V5cyA9IGxpc3Qoc2VsZi52YXJpYW50cy5rZXlzKCkpCiAgICAgICAgcmV0dXJuIHJhbmRvbS5jaG9pY2Uoa2V5cykKCiAgICBkZWYgcmVjb3JkKHNlbGYsIHZhcmlhbnQsIHN1Y2Nlc3MsIGxhdGVuY3lfbXMpOgogICAgICAgIHNlbGYudmFyaWFudHNbdmFyaWFudF1bInZpZXdzIl0gKz0gMQogICAgICAgIGlmIHN1Y2Nlc3M6CiAgICAgICAgICAgIHNlbGYudmFyaWFudHNbdmFyaWFudF1bInN1Y2Nlc3NlcyJdICs9IDEKICAgICAgICBzZWxmLnZhcmlhbnRzW3ZhcmlhbnRdWyJsYXRlbmNpZXMiXS5hcHBlbmQobGF0ZW5jeV9tcykKCiAgICBkZWYgcmVwb3J0KHNlbGYpOgogICAgICAgIHByaW50KGYiXG49PT0gQS9CIFRlc3QgUmVwb3J0OiB7c2VsZi5uYW1lfSA9PT0iKQogICAgICAgIGZvciBrLCB2IGluIHNlbGYudmFyaWFudHMuaXRlbXMoKToKICAgICAgICAgICAgcmF0ZSA9IHZbInN1Y2Nlc3NlcyJdIC8gdlsidmlld3MiXSBpZiB2WyJ2aWV3cyJdID4gMCBlbHNlIDAKICAgICAgICAgICAgYXZnX2xhdCA9IHN0YXRpc3RpY3MubWVhbih2WyJsYXRlbmNpZXMiXSkgaWYgdlsibGF0ZW5jaWVzIl0gZWxzZSAwCiAgICAgICAgICAgIHByaW50KGYiICB7a306IHt2Wyd2aWV3cyddfSB2aWV3cywge3JhdGU6LjElfSBzdWNjZXNzLCB7YXZnX2xhdDouMGZ9bXMgYXZnIGxhdGVuY3kiKQoKICAgIGRlZiB3aW5uZXIoc2VsZiwgdGhyZXNob2xkPTAuOTUpOgogICAgICAgIHJlc3VsdHMgPSBbKGssIHZbInN1Y2Nlc3NlcyJdIC8gdlsidmlld3MiXSBpZiB2WyJ2aWV3cyJdID4gMCBlbHNlIDApIGZvciBrLCB2IGluIHNlbGYudmFyaWFudHMuaXRlbXMoKV0KICAgICAgICB3aW5uZXJfa2V5ID0gbWF4KHJlc3VsdHMsIGtleT1sYW1iZGEgeDogeFsxXSlbMF0KICAgICAgICBwcmludChmIlxu8J+PhiBXaW5uZXI6IHt3aW5uZXJfa2V5fSIpCiAgICAgICAgcmV0dXJuIHdpbm5lcl9rZXkKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBwID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoKQogICAgcC5hZGRfYXJndW1lbnQoIi0tbmFtZSIsIGRlZmF1bHQ9IndvcmtmbG93LXRlc3QiKQogICAgcC5hZGRfYXJndW1lbnQoIi0tdmFyaWFudHMiLCBuYXJncz0yLCBkZWZhdWx0PVsidmFyaWFudF9hLmpzb24iLCAidmFyaWFudF9iLmpzb24iXSkKICAgIGFyZ3MgPSBwLnBhcnNlX2FyZ3MoKQoKICAgIHRlc3QgPSBBQlRlc3QoYXJncy5uYW1lLCB7IkEiOiB7fSwgIkIiOiB7fX0pCiAgICAjIFNpbXVsYXRlIHNvbWUgZGF0YQogICAgZm9yIGkgaW4gcmFuZ2UoMTAwKToKICAgICAgICB2ID0gdGVzdC5zZWxlY3RfdmFyaWFudCgpCiAgICAgICAgdGVzdC5yZWNvcmQodiwgcmFuZG9tLnJhbmRvbSgpID4gMC4zLCByYW5kb20ucmFuZGludCg1MCwgNTAwKSkKICAgIHRlc3QucmVwb3J0KCkKICAgIHRlc3Qud2lubmVyKCkK
+#!/usr/bin/env python3
+"""
+A/B Testing Framework for n8n Workflows & OpenClaw Prompts
+"""
+import json, random, time, os, argparse, statistics
+from datetime import datetime
+
+class ABTest:
+    def __init__(self, name, variants):
+        self.name = name
+        self.variants = {k: {"data": v, "views": 0, "successes": 0, "latencies": []} for k, v in variants.items()}
+        self.started = datetime.now().isoformat()
+
+    def select_variant(self):
+        keys = list(self.variants.keys())
+        return random.choice(keys)
+
+    def record(self, variant, success, latency_ms):
+        self.variants[variant]["views"] += 1
+        if success:
+            self.variants[variant]["successes"] += 1
+        self.variants[variant]["latencies"].append(latency_ms)
+
+    def report(self):
+        print(f"\n=== A/B Test Report: {self.name} ===")
+        for k, v in self.variants.items():
+            rate = v["successes"] / v["views"] if v["views"] > 0 else 0
+            avg_lat = statistics.mean(v["latencies"]) if v["latencies"] else 0
+            print(f"  {k}: {v['views']} views, {rate:.1%} success, {avg_lat:.0f}ms avg latency")
+
+    def winner(self, threshold=0.95):
+        results = [(k, v["successes"] / v["views"] if v["views"] > 0 else 0) for k, v in self.variants.items()]
+        winner_key = max(results, key=lambda x: x[1])[0]
+        print(f"\n🏆 Winner: {winner_key}")
+        return winner_key
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--name", default="workflow-test")
+    p.add_argument("--variants", nargs=2, default=["variant_a.json", "variant_b.json"])
+    args = p.parse_args()
+
+    test = ABTest(args.name, {"A": {}, "B": {}})
+    # Simulate some data
+    for i in range(100):
+        v = test.select_variant()
+        test.record(v, random.random() > 0.3, random.randint(50, 500))
+    test.report()
+    test.winner()

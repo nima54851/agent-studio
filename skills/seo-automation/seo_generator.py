@@ -1,1 +1,54 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiIKR2l0SHViIFBhZ2VzIFNFTyBBdXRvbWF0aW9uIFRvb2xraXQKR2VuZXJhdGVzIHNpdGVtYXAueG1sLCByb2JvdHMudHh0LCBPcGVuIEdyYXBoIG1ldGEgdGFncywgYW5kIEpTT04tTEQgc3RydWN0dXJlZCBkYXRhLgoiIiIKaW1wb3J0IG9zLCBqc29uLCBhcmdwYXJzZSwgdGltZQpmcm9tIGRhdGV0aW1lIGltcG9ydCBkYXRldGltZQoKU0VPX1RFTVBMQVRFUyA9IHsKICAgICJzaXRlbWFwIjogJzw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+XG48dXJsc2V0IHhtbG5zPSJodHRwOi8vd3d3LnNpdGVtYXBzLm9yZy9zY2hlbWFzL3NpdGVtYXAvMC45Ij5cbnt1cmxzfTwvdXJsc2V0PicsCiAgICAidXJsIjogJyAgPHVybD48bG9jPntsb2N9PC9sb2M+PGxhc3Rtb2Q+e21vZH08L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT57cHJpfTwvcHJpb3JpdHk+PC91cmw+JywKICAgICJyb2JvdHMiOiAiVXNlci1hZ2VudDogKlxuQWxsb3c6IC9cblNpdGVtYXA6IHtzaXRlbWFwfVxuIiwKICAgICJvZ19tZXRhIjogJzxtZXRhIHByb3BlcnR5PSJvZzp7cHJvcH0iIGNvbnRlbnQ9Intjb250ZW50fSI+JywKICAgICJqc29ubGRfYXJ0aWNsZSI6ICd7eyJAY29udGV4dCI6Imh0dHBzOi8vc2NoZW1hLm9yZyIsIkB0eXBlIjoiQXJ0aWNsZSIsImhlYWRsaW5lIjoie3RpdGxlfSIsImRhdGVQdWJsaXNoZWQiOiJ7ZGF0ZX0iLCJhdXRob3IiOiJ7eyJAdHlwZSI6IlBlcnNvbiIsIm5hbWUiOiJ7YXV0aG9yfSJ9fSJ9fScKfQoKZGVmIGJ1aWxkX3NpdGVtYXAocGFnZXMsIGJhc2VfdXJsKToKICAgIHVybHMgPSBbXQogICAgZm9yIHBhZ2UgaW4gcGFnZXM6CiAgICAgICAgdXJscy5hcHBlbmQoU0VPX1RFTVBMQVRFU1sidXJsIl0uZm9ybWF0KAogICAgICAgICAgICBsb2M9ZiJ7YmFzZV91cmx9L3twYWdlWydwYXRoJ119IiwKICAgICAgICAgICAgbW9kPXBhZ2UuZ2V0KCJsYXN0bW9kIiwgZGF0ZXRpbWUubm93KCkuc3RyZnRpbWUoIiVZLSVtLSVkIikpLAogICAgICAgICAgICBwcmk9cGFnZS5nZXQoInByaW9yaXR5IiwgIjAuOCIpCiAgICAgICAgKSkKICAgIHJldHVybiBTRU9fVEVNUExBVEVTWyJzaXRlbWFwIl0uZm9ybWF0KHVybHM9IlxuIi5qb2luKHVybHMpKQoKZGVmIGdlbmVyYXRlX3Nlb19wYWNrYWdlKHJlcG9fdXJsLCBvdXRwdXRfZGlyPSJfc2l0ZSIpOgogICAgb3MubWFrZWRpcnMob3V0cHV0X2RpciwgZXhpc3Rfb2s9VHJ1ZSkKICAgIGJhc2UgPSByZXBvX3VybC5yc3RyaXAoIi8iKQogICAgCiAgICBwYWdlcyA9IFsKICAgICAgICB7InBhdGgiOiAiaW5kZXguaHRtbCIsICJwcmlvcml0eSI6ICIxLjAifSwKICAgICAgICB7InBhdGgiOiAicHJvZHVjdC5odG1sIiwgInByaW9yaXR5IjogIjAuOSJ9LAogICAgICAgIHsicGF0aCI6ICJkb2NzLyIsICJwcmlvcml0eSI6ICIwLjcifSwKICAgIF0KICAgIAogICAgc2l0ZW1hcCA9IGJ1aWxkX3NpdGVtYXAocGFnZXMsIGJhc2UpCiAgICB3aXRoIG9wZW4oZiJ7b3V0cHV0X2Rpcn0vc2l0ZW1hcC54bWwiLCAidyIpIGFzIGY6CiAgICAgICAgZi53cml0ZShzaXRlbWFwKQogICAgCiAgICByb2JvdHMgPSBTRU9fVEVNUExBVEVTWyJyb2JvdHMiXS5mb3JtYXQoc2l0ZW1hcD1mIntiYXNlfS9zaXRlbWFwLnhtbCIpCiAgICB3aXRoIG9wZW4oZiJ7b3V0cHV0X2Rpcn0vcm9ib3RzLnR4dCIsICJ3IikgYXMgZjoKICAgICAgICBmLndyaXRlKHJvYm90cykKICAgIAogICAgcHJpbnQoZiLinIUgU0VPIHBhY2thZ2UgZ2VuZXJhdGVkIGluIHtvdXRwdXRfZGlyfS8iKQogICAgcHJpbnQoZiIgICAtIHNpdGVtYXAueG1sICh7bGVuKHBhZ2VzKX0gcGFnZXMpIikKICAgIHByaW50KGYiICAgLSByb2JvdHMudHh0IikKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBwID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoKQogICAgcC5hZGRfYXJndW1lbnQoIi0tcmVwbyIsIGRlZmF1bHQ9Imh0dHBzOi8vbmltYTU0ODUxLmdpdGh1Yi5pby9hZ2VudC1zdHVkaW8iKQogICAgcC5hZGRfYXJndW1lbnQoIi0tb3V0cHV0IiwgZGVmYXVsdD0iX3NpdGUiKQogICAgYXJncyA9IHAucGFyc2VfYXJncygpCiAgICBnZW5lcmF0ZV9zZW9fcGFja2FnZShhcmdzLnJlcG8sIGFyZ3Mub3V0cHV0KQo=
+#!/usr/bin/env python3
+"""
+GitHub Pages SEO Automation Toolkit
+Generates sitemap.xml, robots.txt, Open Graph meta tags, and JSON-LD structured data.
+"""
+import os, json, argparse, time
+from datetime import datetime
+
+SEO_TEMPLATES = {
+    "sitemap": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>',
+    "url": '  <url><loc>{loc}</loc><lastmod>{mod}</lastmod><changefreq>weekly</changefreq><priority>{pri}</priority></url>',
+    "robots": "User-agent: *\nAllow: /\nSitemap: {sitemap}\n",
+    "og_meta": '<meta property="og:{prop}" content="{content}">',
+    "jsonld_article": '{{"@context":"https://schema.org","@type":"Article","headline":"{title}","datePublished":"{date}","author":"{{"@type":"Person","name":"{author}"}}"}}'
+}
+
+def build_sitemap(pages, base_url):
+    urls = []
+    for page in pages:
+        urls.append(SEO_TEMPLATES["url"].format(
+            loc=f"{base_url}/{page['path']}",
+            mod=page.get("lastmod", datetime.now().strftime("%Y-%m-%d")),
+            pri=page.get("priority", "0.8")
+        ))
+    return SEO_TEMPLATES["sitemap"].format(urls="\n".join(urls))
+
+def generate_seo_package(repo_url, output_dir="_site"):
+    os.makedirs(output_dir, exist_ok=True)
+    base = repo_url.rstrip("/")
+    
+    pages = [
+        {"path": "index.html", "priority": "1.0"},
+        {"path": "product.html", "priority": "0.9"},
+        {"path": "docs/", "priority": "0.7"},
+    ]
+    
+    sitemap = build_sitemap(pages, base)
+    with open(f"{output_dir}/sitemap.xml", "w") as f:
+        f.write(sitemap)
+    
+    robots = SEO_TEMPLATES["robots"].format(sitemap=f"{base}/sitemap.xml")
+    with open(f"{output_dir}/robots.txt", "w") as f:
+        f.write(robots)
+    
+    print(f"✅ SEO package generated in {output_dir}/")
+    print(f"   - sitemap.xml ({len(pages)} pages)")
+    print(f"   - robots.txt")
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--repo", default="https://nima54851.github.io/agent-studio")
+    p.add_argument("--output", default="_site")
+    args = p.parse_args()
+    generate_seo_package(args.repo, args.output)

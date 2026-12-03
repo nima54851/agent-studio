@@ -1,1 +1,213 @@
-IyBTY2hlZHVsZWQgVGFzayBBdXRvbWF0aW9uIFNraWxsCgoqKuWIhuexuzoqKiDoh6rliqjljJYgwrcg6LCD5bqmCioq5Yqf6IO9OioqIOi3qOW5s+WPsOeahOWumuaXtuS7u+WKoeiHquWKqOWMluahhuaetu+8jOaUr+aMgSBjcm9u44CB5LqL5Lu26Kem5Y+R44CB5bu26L+f6Zif5YiX44CB5YiG5biD5byP6LCD5bqmCioq6YCC55So5Zy65pmvOioqIOavj+aXpei/kOiQpeaKpeWRiuOAgeWumuaXtueIrOWPluOAgeWumuaXtuaOqOmAgeOAgeWumuaXtuajgOafpeOAgeWRqOacn+aAp+a4heeQhgoKLS0tCgojIyDlt6XkvZzljp/nkIYKCmBgYArlrprml7bop6blj5Eg4oaSIOS7u+WKoeaJp+ihjOWZqCDihpIg5p2h5Lu25Yik5patIOKGkiDliqjkvZzmiafooYwg4oaSIOe7k+aenOiusOW9lSDihpIg6YCa55+lCmBgYAoKLS0tCgojIyDmoLjlv4Plip/og70KCiMjIyAxLiBDcm9uIOiwg+W6pgotIOagh+WHhiBjcm9uIOihqOi+vuW8j++8iOWIhi/ml7Yv5pelL+aciC/lkajvvIkKLSDmlK/mjIHml7bljLrphY3nva4KLSDnp5Lnuqfnsr7luqbosIPluqYKCiMjIyAyLiDkuovku7bop6blj5EKLSDmlofku7blj5jljJbop6blj5HvvIh3YXRjaO+8iQotIEhUVFAgd2ViaG9vayDop6blj5EKLSDpmJ/liJfmtojmga/op6blj5EKCiMjIyAzLiDliIbluIPlvI/osIPluqYKLSDlpJroioLngrnnq57kuonplIEKLSDpgb/lhY3ph43lpI3miafooYwKLSDmlYXpmpzovaznp7sKCiMjIyA0LiDmiafooYzml6Xlv5cgJiDlkYroraYKLSDmr4/mrKHmiafooYzorrDlvZXnirbmgIEKLSDlpLHotKXoh6rliqjph43or5XvvIjmjIfmlbDpgIDpgb/vvIkKLSDlpLHotKXml7blj5HpgIHpgJrnn6UKCi0tLQoKIyMg5b+r6YCf5byA5aeLCgojIyMgUHl0aG9uIOiwg+W6puWZqO+8iHNjaGVkdWxlci5wee+8iQoKYGBgcHl0aG9uCmltcG9ydCBzY2hlZHVsZQppbXBvcnQgdGltZQpmcm9tIGRhdGV0aW1lIGltcG9ydCBkYXRldGltZQoKZGVmIGRhaWx5X3JlcG9ydCgpOgogICAgIiIi5q+P5pelIDA5OjAwIOaJp+ihjCBHaXRIdWIg6L+Q6JCl5oql5ZGKIiIiCiAgICBwcmludChmIlt7ZGF0ZXRpbWUubm93KCl9XSDnlJ/miJDmr4/ml6XmiqXlkYouLi4iKQogICAgIyDosIPnlKggbjhuIHdlYmhvb2sg5oiW5omn6KGM6ISa5pysCiAgICBwYXNzCgpkZWYgaG91cmx5X2NoZWNrKCk6CiAgICAiIiLmr4/lsI/ml7bmo4Dmn6XmnI3liqHlgaXlurfnirbmgIEiIiIKICAgIHByaW50KGYiW3tkYXRldGltZS5ub3coKX1dIOWBpeW6t+ajgOafpS4uLiIpCiAgICBwYXNzCgojIOWumuaXtuiwg+W6pgpzY2hlZHVsZS5ldmVyeSgpLmRheS5hdCgiMDk6MDAiKS5kbyhkYWlseV9yZXBvcnQpCnNjaGVkdWxlLmV2ZXJ5KCkuaG91ci5kbyhob3VybHlfY2hlY2spCnNjaGVkdWxlLmV2ZXJ5KDMwKS5taW51dGVzLmRvKGxhbWJkYTogcHJpbnQoIuavjzMw5YiG6ZKf5Lu75YqhIikpCgp3aGlsZSBUcnVlOgogICAgc2NoZWR1bGUucnVuX3BlbmRpbmcoKQogICAgdGltZS5zbGVlcCg2MCkKYGBgCgojIyMgQ3JvbiDooajovr7lvI/lj4LogIMKCmBgYArilIzilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAg5YiG6ZKfICgwLTU5KQrilIIg4pSM4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAIOWwj+aXtiAoMC0yMykK4pSCIOKUgiDilIzilIDilIDilIDilIDilIDilIDilIDilIDilIAg5pelICgxLTMxKQrilIIg4pSCIOKUgiDilIzilIDilIDilIDilIDilIDilIDilIAg5pyIICgxLTEyKQrilIIg4pSCIOKUgiDilIIg4pSM4pSA4pSA4pSA4pSA4pSAIOWRqOWHoCAoMC03LCAw5ZKMN+mDveaYr+WRqOaXpSkK4pSCIOKUgiDilIIg4pSCIOKUggoqICogKiAqICogIGNvbW1hbmQKYGBgCgp8IOekuuS+iyB8IOWQq+S5iSB8CnwtLS0tLS18LS0tLS0tfAp8IGAwIDkgKiAqICpgIHwg5q+P5aSpIDA5OjAwIHwKfCBgKi8xNSAqICogKiAqYCB8IOavjyAxNSDliIbpkp8gfAp8IGAwIDkgKiAqIDEtNWAgfCDlt6XkvZzml6UgMDk6MDAgfAp8IGAwICovMiAqICogKmAgfCDmr48gMiDlsI/ml7YgfAp8IGAzMCAyMyAqICogKmAgfCDmr4/lpKkgMjM6MzAgfAoKLS0tCgojIyBuOG4gV29ya2Zsb3fvvIhzY2hlZHVsZWQtdGFzay1hdXRvbWF0aW9uLmpzb27vvIkKCmBgYGpzb24KewogICJuYW1lIjogIlNjaGVkdWxlZCBUYXNrIEF1dG9tYXRpb24iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgIm5hbWUiOiAiQ3JvbiBUcmlnZ2VyIiwKICAgICAgInR5cGUiOiAibjhuLW5vZGVzLWJhc2UuY3JvbiIsCiAgICAgICJwYXJhbWV0ZXJzIjogewogICAgICAgICJydWxlIjogewogICAgICAgICAgImludGVydmFsIjogWwogICAgICAgICAgICB7ICJmaWVsZCI6ICJjcm9uIiwgImhvdXJzIjogOSwgIm1pbnV0ZXMiOiAwIH0KICAgICAgICAgIF0KICAgICAgICB9CiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIkZldGNoIERhdGEiLAogICAgICAidHlwZSI6ICJuOG4tbm9kZXMtYmFzZS5odHRwUmVxdWVzdCIsCiAgICAgICJwYXJhbWV0ZXJzIjogewogICAgICAgICJ1cmwiOiAiaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9uaW1hNTQ4NTEvYWdlbnQtc3R1ZGlvIgogICAgICB9CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJQcm9jZXNzICYgRm9ybWF0IiwKICAgICAgInR5cGUiOiAibjhuLW5vZGVzLWJhc2UuY29kZSIsCiAgICAgICJwYXJhbWV0ZXJzIjogewogICAgICAgICJqc0NvZGUiOiAiY29uc3QgZGF0YSA9ICRpbnB1dC5maXJzdCgpLmpzb247XG5yZXR1cm4gW3tqc29uOiB7XG4gIHN0YXJzOiBkYXRhLnN0YXJnYXplcnNfY291bnQsXG4gIGZvcmtzOiBkYXRhLmZvcmtzX2NvdW50LFxuICBpc3N1ZXM6IGRhdGEub3Blbl9pc3N1ZXNfY291bnQsXG4gIHRpbWVzdGFtcDogbmV3IERhdGUoKS50b0lTT1N0cmluZygpXG59fV07IgogICAgICB9CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJHaXRIdWIgQVBJIFB1c2giLAogICAgICAidHlwZSI6ICJuOG4tbm9kZXMtYmFzZS5odHRwUmVxdWVzdCIsCiAgICAgICJwYXJhbWV0ZXJzIjogewogICAgICAgICJ1cmwiOiAiaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9uaW1hNTQ4NTEvYWdlbnQtc3R1ZGlvL2NvbnRlbnRzLy5naXRodWIvc3RhdHMuanNvbiIsCiAgICAgICAgIm1ldGhvZCI6ICJQVVQiLAogICAgICAgICJib2R5IjogewogICAgICAgICAgIm1lc3NhZ2UiOiAiVXBkYXRlIHN0YXRzIiwKICAgICAgICAgICJjb250ZW50IjogInt7ICRqc29uLmVuY29kZWQgfX0iCiAgICAgICAgfQogICAgICB9CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJOb3RpZnkgKGlmIGZhaWxlZCkiLAogICAgICAidHlwZSI6ICJuOG4tbm9kZXMtYmFzZS5lcnJvclRyaWdnZXIiLAogICAgICAicGFyYW1ldGVycyI6IHt9CiAgICB9CiAgXQp9CmBgYAoKLS0tCgojIyBMaW51eCBDcm9udGFiIOmbhuaIkAoKYGBgYmFzaAojIOe8lui+kSBjcm9udGFiCmNyb250YWIgLWUKCiMg5re75Yqg5Lu75YqhCjAgOSAqICogKiAvcm9vdC8ub3BlbmNsYXcvd29ya3NwYWNlL3Byb2plY3RzL2FnZW50LXN0dWRpby9zY3JpcHRzL2RhaWx5X29wZXJhdGlvbnMuc2ggPj4gL3Zhci9sb2cvZGFpbHlfb3BzLmxvZyAyPiYxCiovMzAgKiAqICogKiAvcm9vdC8ub3BlbmNsYXcvd29ya3NwYWNlL3Byb2plY3RzL2FnZW50LXN0dWRpby9zY3JpcHRzL2hlYWx0aF9jaGVjay5zaAowICovNiAqICogKiAvcm9vdC8ub3BlbmNsYXcvd29ya3NwYWNlL3Byb2plY3RzL2FnZW50LXN0dWRpby9zY3JpcHRzL2JhY2t1cC5zaAoKIyDmn6XnnIsgY3JvbnRhYgpjcm9udGFiIC1sCgojIOafpeeci+aJp+ihjOaXpeW/lwpncmVwIENST04gL3Zhci9sb2cvc3lzbG9nCmBgYAoKLS0tCgojIyDliIbluIPlvI/osIPluqbvvIhSZWRpcyArIFB5dGhvbu+8iQoKYGBgcHl0aG9uCmltcG9ydCByZWRpcwppbXBvcnQgaGFzaGxpYgppbXBvcnQgdGltZQoKciA9IHJlZGlzLlJlZGlzKGhvc3Q9J2xvY2FsaG9zdCcsIHBvcnQ9NjM3OSwgZGI9MCkKTE9DS19UVEwgPSAzMDAgICMgNeWIhumSn+mUgQoKZGVmIGFjcXVpcmVfbG9jayh0YXNrX25hbWUpOgogICAgIiIi56ue5LqJ5YiG5biD5byP6ZSBIiIiCiAgICBsb2NrX2tleSA9IGYic2NoZWR1bGVyOmxvY2s6e3Rhc2tfbmFtZX0iCiAgICBsb2NrX3ZhbHVlID0gaGFzaGxpYi5tZDUoc3RyKHRpbWUudGltZSgpKS5lbmNvZGUoKSkuaGV4ZGlnZXN0KCkKICAgIHJldHVybiByLnNldChsb2NrX2tleSwgbG9ja192YWx1ZSwgbng9VHJ1ZSwgZXg9TE9DS19UVEwpCgpkZWYgcnVuX3Rhc2sodGFza19uYW1lLCBmdW5jKToKICAgICIiIuW4pumUgeeahOS7u+WKoeaJp+ihjCIiIgogICAgaWYgYWNxdWlyZV9sb2NrKHRhc2tfbmFtZSk6CiAgICAgICAgcHJpbnQoZiJbe3Rhc2tfbmFtZX1dIOiOt+W+l+mUge+8jOW8gOWni+aJp+ihjCIpCiAgICAgICAgZnVuYygpCiAgICAgICAgci5kZWxldGUoZiJzY2hlZHVsZXI6bG9jazp7dGFza19uYW1lfSIpCiAgICAgICAgcHJpbnQoZiJbe3Rhc2tfbmFtZX1dIOaJp+ihjOWujOaIkO+8jOmHiuaUvumUgSIpCiAgICBlbHNlOgogICAgICAgIHByaW50KGYiW3t0YXNrX25hbWV9XSDmnKrojrflvpfplIHvvIzot7Pov4fmiafooYzvvIjlhbbku5boioLngrnmraPlnKjov5DooYzvvIkiKQpgYGAKCi0tLQoKIyMg5ZGK6K2m6YWN572uCgpgYGBiYXNoCiMg55uR5o6n5aSx6LSl5Lu75YqhCnRhaWwgLWYgL3Zhci9sb2cvZGFpbHlfb3BzLmxvZyB8IGdyZXAgLWkgZXJyb3IKCiMg6YKu5Lu25ZGK6K2m77yIc2VuZG1haWzvvIkKZWNobyAi5Lu75Yqh5omn6KGM5aSx6LSlIiB8IG1haWwgLXMgIltBZ2VudCBTdHVkaW9dIOS7u+WKoeWksei0peWRiuitpiIgYWRtaW5AZXhhbXBsZS5jb20KCiMgVGVsZWdyYW0g5ZGK6K2mCmN1cmwgLXMgImh0dHBzOi8vYXBpLnRlbGVncmFtLm9yZy9ib3QkQk9UX1RPS0VOL3NlbmRNZXNzYWdlIiBcCiAgLWQgImNoYXRfaWQ9JENIQVRfSUQiIFwKICAtZCAidGV4dD3imqDvuI8gYWdlbnQtc3R1ZGlvIOavj+aXpeS7u+WKoeaJp+ihjOWksei0pSIKYGBgCgotLS0KCirmraTmioDog73kuLogT3BlbkNsYXcgQWdlbnQgU3R1ZGlvIOeahOS4gOmDqOWIhioK
+# Scheduled Task Automation Skill
+
+**分类:** 自动化 · 调度
+**功能:** 跨平台的定时任务自动化框架，支持 cron、事件触发、延迟队列、分布式调度
+**适用场景:** 每日运营报告、定时爬取、定时推送、定时检查、周期性清理
+
+---
+
+## 工作原理
+
+```
+定时触发 → 任务执行器 → 条件判断 → 动作执行 → 结果记录 → 通知
+```
+
+---
+
+## 核心功能
+
+### 1. Cron 调度
+- 标准 cron 表达式（分/时/日/月/周）
+- 支持时区配置
+- 秒级精度调度
+
+### 2. 事件触发
+- 文件变化触发（watch）
+- HTTP webhook 触发
+- 队列消息触发
+
+### 3. 分布式调度
+- 多节点竞争锁
+- 避免重复执行
+- 故障转移
+
+### 4. 执行日志 & 告警
+- 每次执行记录状态
+- 失败自动重试（指数退避）
+- 失败时发送通知
+
+---
+
+## 快速开始
+
+### Python 调度器（scheduler.py）
+
+```python
+import schedule
+import time
+from datetime import datetime
+
+def daily_report():
+    """每日 09:00 执行 GitHub 运营报告"""
+    print(f"[{datetime.now()}] 生成每日报告...")
+    # 调用 n8n webhook 或执行脚本
+    pass
+
+def hourly_check():
+    """每小时检查服务健康状态"""
+    print(f"[{datetime.now()}] 健康检查...")
+    pass
+
+# 定时调度
+schedule.every().day.at("09:00").do(daily_report)
+schedule.every().hour.do(hourly_check)
+schedule.every(30).minutes.do(lambda: print("每30分钟任务"))
+
+while True:
+    schedule.run_pending()
+    time.sleep(60)
+```
+
+### Cron 表达式参考
+
+```
+┌───────────── 分钟 (0-59)
+│ ┌─────────── 小时 (0-23)
+│ │ ┌───────── 日 (1-31)
+│ │ │ ┌─────── 月 (1-12)
+│ │ │ │ ┌───── 周几 (0-7, 0和7都是周日)
+│ │ │ │ │
+* * * * *  command
+```
+
+| 示例 | 含义 |
+|------|------|
+| `0 9 * * *` | 每天 09:00 |
+| `*/15 * * * *` | 每 15 分钟 |
+| `0 9 * * 1-5` | 工作日 09:00 |
+| `0 */2 * * *` | 每 2 小时 |
+| `30 23 * * *` | 每天 23:30 |
+
+---
+
+## n8n Workflow（scheduled-task-automation.json）
+
+```json
+{
+  "name": "Scheduled Task Automation",
+  "nodes": [
+    {
+      "name": "Cron Trigger",
+      "type": "n8n-nodes-base.cron",
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cron", "hours": 9, "minutes": 0 }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fetch Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://api.github.com/repos/nima54851/agent-studio"
+      }
+    },
+    {
+      "name": "Process & Format",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nreturn [{json: {\n  stars: data.stargazers_count,\n  forks: data.forks_count,\n  issues: data.open_issues_count,\n  timestamp: new Date().toISOString()\n}}];"
+      }
+    },
+    {
+      "name": "GitHub API Push",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://api.github.com/repos/nima54851/agent-studio/contents/.github/stats.json",
+        "method": "PUT",
+        "body": {
+          "message": "Update stats",
+          "content": "{{ $json.encoded }}"
+        }
+      }
+    },
+    {
+      "name": "Notify (if failed)",
+      "type": "n8n-nodes-base.errorTrigger",
+      "parameters": {}
+    }
+  ]
+}
+```
+
+---
+
+## Linux Crontab 集成
+
+```bash
+# 编辑 crontab
+crontab -e
+
+# 添加任务
+0 9 * * * /root/.openclaw/workspace/projects/agent-studio/scripts/daily_operations.sh >> /var/log/daily_ops.log 2>&1
+*/30 * * * * /root/.openclaw/workspace/projects/agent-studio/scripts/health_check.sh
+0 */6 * * * /root/.openclaw/workspace/projects/agent-studio/scripts/backup.sh
+
+# 查看 crontab
+crontab -l
+
+# 查看执行日志
+grep CRON /var/log/syslog
+```
+
+---
+
+## 分布式调度（Redis + Python）
+
+```python
+import redis
+import hashlib
+import time
+
+r = redis.Redis(host='localhost', port=6379, db=0)
+LOCK_TTL = 300  # 5分钟锁
+
+def acquire_lock(task_name):
+    """竞争分布式锁"""
+    lock_key = f"scheduler:lock:{task_name}"
+    lock_value = hashlib.md5(str(time.time()).encode()).hexdigest()
+    return r.set(lock_key, lock_value, nx=True, ex=LOCK_TTL)
+
+def run_task(task_name, func):
+    """带锁的任务执行"""
+    if acquire_lock(task_name):
+        print(f"[{task_name}] 获得锁，开始执行")
+        func()
+        r.delete(f"scheduler:lock:{task_name}")
+        print(f"[{task_name}] 执行完成，释放锁")
+    else:
+        print(f"[{task_name}] 未获得锁，跳过执行（其他节点正在运行）")
+```
+
+---
+
+## 告警配置
+
+```bash
+# 监控失败任务
+tail -f /var/log/daily_ops.log | grep -i error
+
+# 邮件告警（sendmail）
+echo "任务执行失败" | mail -s "[Agent Studio] 任务失败告警" admin@example.com
+
+# Telegram 告警
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+  -d "chat_id=$CHAT_ID" \
+  -d "text=⚠️ agent-studio 每日任务执行失败"
+```
+
+---
+
+*此技能为 OpenClaw Agent Studio 的一部分*

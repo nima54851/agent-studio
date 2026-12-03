@@ -1,1 +1,23 @@
-IyBHaXRIdWIgUGFnZXMgU0VPIEF1dG9tYXRpb24KCkF1dG9tYXRlZCBTRU8gb3B0aW1pemF0aW9uIGZvciBHaXRIdWIgUGFnZXMgc2l0ZXMg4oCUIE9wZW5DbGF3IGFnZW50cyBtYWludGFpbiBtZXRhIHRhZ3MsIHNpdGVtYXBzLCByb2JvdHMudHh0LCBhbmQgc3RydWN0dXJlZCBkYXRhIGF1dG9tYXRpY2FsbHkuCgojIyBGZWF0dXJlcwotIEF1dG8tZ2VuZXJhdGUgYHNpdGVtYXAueG1sYCBmcm9tIHJlcG8gc3RydWN0dXJlCi0gTWFpbnRhaW4gYHJvYm90cy50eHRgIHdpdGggcHJvcGVyIHJ1bGVzCi0gSlNPTi1MRCBzdHJ1Y3R1cmVkIGRhdGEgZm9yIGFydGljbGVzL3Byb2R1Y3RzCi0gT3BlbiBHcmFwaCArIFR3aXR0ZXIgQ2FyZCBtZXRhIHRhZyBnZW5lcmF0b3IKLSBDYW5vbmljYWwgVVJMIG1hbmFnZW1lbnQKLSBTRU8gc2NvcmUgY2hlY2tlciAoTGlnaHRob3VzZS1saWtlKQoKIyMgVXNhZ2UKYGBgYmFzaApweXRob24zIHNlb19nZW5lcmF0b3IucHkgLS1yZXBvIGh0dHBzOi8vZ2l0aHViLmNvbS9uaW1hNTQ4NTEvYWdlbnQtc3R1ZGlvIC0tb3V0cHV0IF9zaXRlLwpgYGAKCiMjIEZpbGVzCi0gYHNlb19nZW5lcmF0b3IucHlgIOKAlCBNYWluIFNFTyBnZW5lcmF0b3IKLSBgc2l0ZW1hcF9idWlsZGVyLnB5YCDigJQgRHluYW1pYyBzaXRlbWFwIGJ1aWxkZXIKLSBgbWV0YV90ZW1wbGF0ZXMucHlgIOKAlCBPRy9Ud2l0dGVyIGNhcmQgdGVtcGxhdGUgbGlicmFyeQotIGByb2JvdHNfdHh0LnB5YCDigJQgcm9ib3RzLnR4dCBtYW5hZ2VyCi0gYHNlb19jaGVja2VyLnB5YCDigJQgU0VPIHNjb3JlIGFuYWx5emVyCg==
+# GitHub Pages SEO Automation
+
+Automated SEO optimization for GitHub Pages sites — OpenClaw agents maintain meta tags, sitemaps, robots.txt, and structured data automatically.
+
+## Features
+- Auto-generate `sitemap.xml` from repo structure
+- Maintain `robots.txt` with proper rules
+- JSON-LD structured data for articles/products
+- Open Graph + Twitter Card meta tag generator
+- Canonical URL management
+- SEO score checker (Lighthouse-like)
+
+## Usage
+```bash
+python3 seo_generator.py --repo https://github.com/nima54851/agent-studio --output _site/
+```
+
+## Files
+- `seo_generator.py` — Main SEO generator
+- `sitemap_builder.py` — Dynamic sitemap builder
+- `meta_templates.py` — OG/Twitter card template library
+- `robots_txt.py` — robots.txt manager
+- `seo_checker.py` — SEO score analyzer

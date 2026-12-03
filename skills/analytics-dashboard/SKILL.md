@@ -1,1 +1,20 @@
-IyBBbmFseXRpY3MgRGFzaGJvYXJkIFNraWxsCgpHZW5lcmF0ZSBiZWF1dGlmdWwgSFRNTCBhbmFseXRpY3MgZGFzaGJvYXJkcyBzaG93aW5nIE9wZW5DbGF3IGFnZW50IHVzYWdlIHN0YXRzLCBHaXRIdWIgYWN0aXZpdHkgdHJlbmRzLCBhbmQgd29ya2Zsb3cgcGVyZm9ybWFuY2UgbWV0cmljcy4KCiMjIEZlYXR1cmVzCi0gR2l0SHViIHN0YXJzL2ZvcmtzL3dhdGNoZXJzIHRpbWVsaW5lCi0gT3BlbkNsYXcgc2Vzc2lvbiB1c2FnZSBjaGFydHMKLSBuOG4gd29ya2Zsb3cgZXhlY3V0aW9uIHN0YXRzCi0gWmVyb0dQVSB0b2tlbiBzYXZpbmdzIHRyYWNrZXIKLSBEYWlseS93ZWVrbHkvbW9udGhseSB2aWV3cwoKIyMgVXNhZ2UKYGBgYmFzaApweXRob24zIGFuYWx5dGljc19kYXNoYm9hcmQucHkgLS1wZXJpb2QgMzBkIC0tb3V0cHV0IGRhc2hib2FyZC5odG1sCmBgYAoKIyMgRmlsZXMKLSBgYW5hbHl0aWNzX2Rhc2hib2FyZC5weWAg4oCUIE1haW4gZ2VuZXJhdG9yCi0gYGRhc2hib2FyZF90ZW1wbGF0ZS5odG1sYCDigJQgSFRNTC9DU1MgdGVtcGxhdGUKLSBgbWV0cmljc19jb2xsZWN0b3IucHlgIOKAlCBHaXRIdWIgQVBJICsgT3BlbkNsYXcgc3RhdHMgY29sbGVjdG9yCg==
+# Analytics Dashboard Skill
+
+Generate beautiful HTML analytics dashboards showing OpenClaw agent usage stats, GitHub activity trends, and workflow performance metrics.
+
+## Features
+- GitHub stars/forks/watchers timeline
+- OpenClaw session usage charts
+- n8n workflow execution stats
+- ZeroGPU token savings tracker
+- Daily/weekly/monthly views
+
+## Usage
+```bash
+python3 analytics_dashboard.py --period 30d --output dashboard.html
+```
+
+## Files
+- `analytics_dashboard.py` — Main generator
+- `dashboard_template.html` — HTML/CSS template
+- `metrics_collector.py` — GitHub API + OpenClaw stats collector
