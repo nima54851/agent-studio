@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T21:27:55.597026+08:00",
-  "uptime": "up 24 weeks, 5 days, 4 hours, 9 minutes",
+  "generated_at": "2026-12-09T23:26:45.359517+08:00",
+  "uptime": "up 24 weeks, 5 days, 6 hours, 7 minutes",
   "git": {
     "branch": "main",
     "commit": "8c36848",
@@ -48,7 +48,7 @@
     "memory": {
       "total": "3.6Gi",
       "used": "2.0Gi",
-      "free": "446Mi",
+      "free": "380Mi",
       "avail": "1.6Gi"
     }
   }
