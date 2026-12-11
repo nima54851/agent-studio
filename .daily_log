@@ -591,3 +591,22 @@
 [2026-11-23 09:03]   + README.md 技能表新增 ai-sandbox-isolation-automation 条目
 [2026-11-23 09:03] ✅ Pushed via git: 1 commit → main
 [2026-11-23 09:03] === Run complete 09:0X ===
+
+[2026-12-11 20:39] === Daily run 2026-12-11 (cron 日检) ===
+[2026-12-11 20:39] GitHub Pages: 200 ✅ (home 200 / status  200 / product.html 200) — Pages 构建中但线上可访问
+[2026-12-11 20:39] Stars: 1, Forks: 0, Watchers: 0, Open Issues: 2 — 无新增 star/fork/issue
+[2026-12-11 20:39] Issues: #1 Roadmap v0.2 (open, nima54851), #3 Cloudflare Workers 配置 (open PR, cloudflare-workers-and-pages[bot])
+[2026-12-11 20:39] ⭐ 唯一 star 是 nima54851 自己 (2026-06-19) → 外部关注度仍为 0
+[2026-12-11 20:39] ⚠️ .daily_log 自 2026-11-23 起无条目 → daily_scheduler.sh (PID 153290) 已死, daily_ops.py 未执行
+[2026-12-11 20:39] ⚠️ scheduler 日志末尾 "GITHUB_TOKEN environment variable not set" → 需注入 token 才能跑
+[2026-12-11 20:39] ⚠️ github.com:443 不通 (curl 超时), api.github.com 正常 (剩余 4857/5000) → 走 API 通道
+[2026-12-11 20:39] New content:
+[2026-12-11 20:39]   + skills/ai-prompt-injection-defense/ (SKILL.md + README.md) — 五层注入防御: 来源标记/分层隔离/检测/工具鉴权/输出验证
+[2026-12-11 20:39]   + integrations/ai-prompt-injection-defense/ (SKILL.md + README.md + n8n-prompt-injection-defense.json, 8 节点管道)
+[2026-12-11 20:39]   + scripts/agent_studio_push.py (Contents API 推送 + Git Data API 退路, token 走环境变量)
+[2026-12-11 20:39]   + README.md 技能表新增 AI Prompt Injection Defense 条目
+[2026-12-11 20:39] ✅ 6 个文件经 GitHub API 推送成功 (README + 4 新文件 + 脚本)
+[2026-12-11 20:39] ✅ n8n JSON 校验通过 + 6 个内嵌 JS 节点 node --check 全绿
+[2026-12-11 20:39] ⚠️ 首次推送脚本被 GitHub secret scanning 拦截 (硬编码 token) → 改为 GH_TOKEN 环境变量后成功
+[2026-12-11 20:39] ✅ 本地已 commit 52ce0e2
+[2026-12-11 20:39] === Run complete 20:39 ===
