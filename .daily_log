@@ -610,3 +610,23 @@
 [2026-12-11 20:39] ⚠️ 首次推送脚本被 GitHub secret scanning 拦截 (硬编码 token) → 改为 GH_TOKEN 环境变量后成功
 [2026-12-11 20:39] ✅ 本地已 commit 52ce0e2
 [2026-12-11 20:39] === Run complete 20:39 ===
+
+[2026-12-12 09:40] === Daily run 2026-12-12 (cron 日检) ===
+[2026-12-12 09:40] GitHub Pages: 200 ✅ (index 200 / product.html 200 / status/ 200 / status/data.json 200)
+[2026-12-12 09:40] Stars: 1, Forks: 0, Watchers: 0, Open Issues: 2 — 无新增 star/fork/issue
+[2026-12-12 09:40] Issues: #1 Roadmap v0.2 (open, nima54851), #3 Cloudflare Workers 配置 (open, bot) [与 12-11 一致]
+[2026-12-12 09:40] ⭐ 唯一 star 仍是 nima54851 自己 (2026-06-19) → 外部关注度仍为 0
+[2026-12-12 09:40] ⚠️ github.com:443 仍不通 (curl 超时) → 全程走 api.github.com (remaining 4805/5000)
+[2026-12-12 09:40] ⚠️ daily_scheduler.sh 无进程 (PID 153290 已死) → .scheduler_log 停在 06-25 "GITHUB_TOKEN environment variable not set"
+[2026-12-12 09:40]   → 本次未改动调度器（任务约束：禁止新建/变更定时任务）；内容产出由本 cron 日检承担
+[2026-12-12 09:40] New content:
+[2026-12-12 09:40]   + skills/ai-hallucination-guard/ (SKILL.md 133行 + README.md) — 防幻觉护栏: 检索接地/主张拆解/数值日期核验/引用校验/不确定性标注/拒答降级
+[2026-12-12 09:40]   + integrations/ai-hallucination-guard/ (SKILL.md + README.md + n8n-hallucination-guard.json, 8 节点)
+[2026-12-12 09:40]   + scripts/gen_hallucination_workflow.py (工作流生成器，避免手工转义 JS)
+[2026-12-12 09:40]   + README.md 技能表新增 AI Hallucination Guard 条目
+[2026-12-12 09:40] ✅ n8n JSON 校验通过 + 6 个内嵌 JS 节点 node --check 全绿 + 连接图目标节点全部存在
+[2026-12-12 09:40] ✅ 冒烟测试双场景: 篡改场景(30% vs 23% + 伪造引用 smith2021) → BLOCK + 拒答降级; 干净场景 → ALLOW / SUPPORTED
+[2026-12-12 09:40] ✅ 7 个文件经 GitHub Contents API 推送成功, 远端逐个 GET 200 复核
+[2026-12-12 09:40] ✅ 本地已 commit 7a1a7ba
+[2026-12-12 09:40] ⚠️ 本地 HEAD 7a1a7ba ≠ remote main cb189003 (API 推送生成 7 个独立 commit) → 下次运行需先 fetch/rebase
+[2026-12-12 09:40] === Run complete 09:45 ===
