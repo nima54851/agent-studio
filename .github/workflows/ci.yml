@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 -c "
           import json, glob
-          for f in glob.glob('**/*.json'):
+          for f in glob.glob('**/*.json', recursive=True):
               try:
                   with open(f) as fp: json.load(fp)
                   print(f'✅ {f}')
@@ -68,6 +68,9 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v4

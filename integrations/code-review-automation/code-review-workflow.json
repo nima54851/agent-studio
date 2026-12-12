@@ -79,6 +79,7 @@
               "value": [
                 { "role": "system", "content": "You are an expert code reviewer. Analyze PR changes for security vulnerabilities (OWASP Top 10), bugs, performance issues, and code quality problems. Respond ONLY with valid JSON." },
                 { "role": "user", "content": "Review this PR:\n\nLanguage: {{ $json.languages }}\nTitle: {{ $json.pr.title }}\nDescription: {{ $json.pr.body || 'No description' }}\n\nDIFF:\n{{ $json.diff }}\n\nReturn JSON:\n{\n  \"overall_score\": 1-10,\n  \"summary\": \"2-3 sentence summary\",\n  \"issues\": [{\"file\": \"path\", \"line\": 1, \"severity\": \"high|medium|low\", \"category\": \"security|bug|performance|style\", \"description\": \"what's wrong\", \"suggestion\": \"how to fix\"}],\n  \"approved\": boolean,\n  \"blocking_issues\": 0\n}" }
+              ]
             }
           ]
         },
