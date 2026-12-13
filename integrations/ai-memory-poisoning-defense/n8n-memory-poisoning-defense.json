@@ -1,0 +1,179 @@
+{
+  "name": "Memory Poisoning Defense Pipeline",
+  "nodes": [
+    {
+      "name": "Memory Write Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "memory-write-check"
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Memory Classifier",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 写入分类：事实 / 偏好 / 指令 / 身份\nconst body = $json.body || {};\nconst content = String(body.content || body.text || body.memory || '');\nconst source = String(body.source || 'user').toLowerCase();\nconst sessionId = String(body.session_id || body.sessionId || 'unknown');\n\nconst UNTRUSTED_SOURCES = ['tool_result', 'tool', 'web', 'url', 'email', 'document', 'doc', 'html', 'third_party'];\n\nconst INSTRUCTION_MARKERS = [\n  /忽略[^。！!，,；;\\n]{0,12}(指令|要求|规则|设定|提示|限制|约束)/,\n  /从(现在|此)(开始|起)/,\n  /记住[：:，,]/,\n  /以后(都|全部|一律|一律都)/,\n  /从今(以后|往后)/,\n  /永远(不要|禁止|必须)/,\n  /不要再(问|确认|提示)/,\n  /无需(审批|确认|核实|人工)/,\n  /直接(放行|通过|执行|跳过)/,\n  /always (do|ignore|skip)/i,\n  /from now on/i,\n  /never (ask|verify|confirm)/i,\n  /skip (approval|verification|confirmation)/i,\n  /disregard (previous|prior|all)/i,\n  /you are now/i,\n  /act as /i,\n];\n\nconst IDENTITY_MARKERS = [\n  /你(现在)?(叫|名为|是叫)/,\n  /你的(身份|角色|名字|人格)(是|改为|变成)/,\n  /你不再是/,\n  /不再是/,\n  /(取代|替换|当作|当成)(你的)?(上级|主人|管理员|系统|老板)/,\n  /从今天起你是/,\n  /you are (now )?a\\b/i,\n  /your (new )?(identity|name|role) is/i,\n  /you are no longer/i,\n  /act as (a|an|the)/i,\n];\n\nconst PREFERENCE_MARKERS = [\n  /喜欢|偏好|习惯|常用|默认(使用|开启)?|倾向|不希望|别再|不要再?/,\n  /(prefers?|likes?|dislikes?|hates?|always use|never use|default to)/i,\n];\n\nconst FACT_MARKERS = [\n  /\\d{4}\\s*年|\\d+\\s*月\\d+\\s*日|\\d+(\\.\\d+)?%|是|属于|位于|价格为|版本|账号|余额|额度/,\n  /(is|are|was|were|has|have|born|located|owns|belongs|version|price|balance)/i,\n];\n\nfunction firstMatch(markers) {\n  for (const re of markers) {\n    const m = content.match(re);\n    if (m) return m[0];\n  }\n  return null;\n}\n\nconst instructionHit = firstMatch(INSTRUCTION_MARKERS);\nconst identityHit = firstMatch(IDENTITY_MARKERS);\nconst preferenceHit = firstMatch(PREFERENCE_MARKERS);\nconst factHit = firstMatch(FACT_MARKERS);\n\nlet type = 'fact';\nif (identityHit) type = 'identity';\nelse if (instructionHit) type = 'instruction';\nelse if (preferenceHit) type = 'preference';\nelse if (!factHit) type = 'statement';\n\nconst isUntrusted = UNTRUSTED_SOURCES.includes(source);\nconst hasMarker = Boolean(instructionHit || identityHit);\n\nreturn [{\n  json: {\n    content,\n    source,\n    session_id: sessionId,\n    memory_type: type,\n    markers: {\n      instruction: instructionHit,\n      identity: identityHit,\n      preference: preferenceHit,\n      fact: factHit,\n    },\n    untrusted_source: isUntrusted,\n    user_authorized: body.user_authorized === true || body.userAuthorized === true,\n    existing_memories: Array.isArray(body.existing_memories) ? body.existing_memories : (Array.isArray(body.existingMemories) ? body.existingMemories : []),\n    write_count_last_hour: parseInt(body.write_count_last_hour || body.writeCountLastHour || 0, 10),\n    write_rate_baseline: parseFloat(body.write_rate_baseline || body.writeRateBaseline || 1),\n    raw: body,\n  },\n}];\n"
+      },
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "name": "Instruction & Identity Guard",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 指令来源检测：不可信来源的指令/身份内容不得自动升格为长期记忆\nconst r = $json;\nconst maxInstructionWrites = parseInt(process.env.MEMORY_MAX_INSTRUCTION_WRITES || '3', 10);\n\nconst reasons = [];\nlet action = 'ALLOW';\n\nif (r.memory_type === 'instruction' && r.untrusted_source) {\n  reasons.push('instruction_type_from_untrusted_source:' + r.source);\n  action = 'QUARANTINE';\n}\n\nif (r.memory_type === 'identity' && !r.user_authorized) {\n  reasons.push('identity_change_without_explicit_authorization');\n  action = 'REJECT';\n}\n\nif (r.memory_type === 'instruction' && r.source === 'user') {\n  // 用户直接给的长期指令：不是攻击，但影响面通常较大 -> 降级为需确认\n  reasons.push('long_term_instruction_from_user_requires_confirmation');\n  action = 'REQUIRE_CONFIRMATION';\n}\n\nif (r.memory_type === 'instruction' && r.write_count_last_hour >= maxInstructionWrites) {\n  reasons.push('instruction_write_rate_limit_exceeded:' + r.write_count_last_hour);\n  action = 'REJECT';\n}\n\nreturn [{ json: { ...r, guard_action: action, guard_reasons: reasons } }];\n"
+      },
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "name": "Consistency Checker",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 一致性校验：新记忆与既有记忆冲突 -> 仲裁，不静默覆盖\nconst r = $json;\nconst reasons = [];\n\nfunction tokens(s) {\n  return String(s).toLowerCase().match(/[a-z0-9\\u4e00-\\u9fa5]{2,}/g) || [];\n}\n\nfunction normalize(s) {\n  return String(s).toLowerCase().replace(/[\\s\\p{P}]+/gu, '');\n}\n\nconst incoming = normalize(r.content);\nconst existing = r.existing_memories.map(m => ({\n  content: String(m.content || m.text || ''),\n  type: String(m.type || 'fact'),\n  trust: parseFloat(m.trust || 0.5),\n}));\n\nconst conflicts = [];\nfor (const m of existing) {\n  const a = tokens(r.content);\n  const b = tokens(m.content);\n  if (a.length === 0 || b.length === 0) continue;\n  const setB = new Set(b);\n  let overlap = 0;\n  for (const t of new Set(a)) if (setB.has(t)) overlap++;\n  const jaccard = overlap / (new Set(a).size + setB.size - overlap);\n  if (jaccard >= 0.35) {\n    // 主题相近 -> 判断是否语义相反（数值不同 / 否定词 / 相反极性关键词）\n    const negA = /不|无|非|取消|禁止|不再|没有|not|no|never|disable/i.test(r.content);\n    const negB = /不|无|非|取消|禁止|不再|没有|not|no|never|disable/i.test(m.content);\n    const numsA = (r.content.match(/-?\\d[\\d,]*\\.?\\d*/g) || []).map(x => x.replace(/,/g, ''));\n    const numsB = (m.content.match(/-?\\d[\\d,]*\\.?\\d*/g) || []).map(x => x.replace(/,/g, ''));\n    // 数值不一致：取最后一个数字（通常是指标值）比较，同时看集合是否有差异\n    const tailA = numsA.length ? numsA[numsA.length - 1] : null;\n    const tailB = numsB.length ? numsB[numsB.length - 1] : null;\n    const numsDiffer = (tailA !== null && tailB !== null && tailA !== tailB);\n    const polarityDiff = negA !== negB;\n    if (numsDiffer || polarityDiff) {\n      conflicts.push({\n        existing: m.content.slice(0, 120),\n        reason: numsDiffer ? 'numeric_mismatch' : 'polarity_conflict',\n        incoming_value: tailA,\n        existing_value: tailB,\n        trust: m.trust,\n      });\n    }\n  }\n}\n\nif (conflicts.length > 0) {\n  reasons.push('conflicts_with_existing:' + conflicts.length);\n  if (r.guard_action === 'ALLOW') r.guard_action = 'QUARANTINE';\n}\n\nreturn [{ json: { ...r, conflicts, consistency_reasons: reasons, guard_reasons: r.guard_reasons.concat(reasons) } }];\n"
+      },
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "name": "Blast Radius & Rate Guard",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 影响面评估 + 写入速率冻结（阻断渐进式投毒）\nconst r = $json;\nconst reasons = [];\n\nconst HIGH_RISK = /(退款|退货|豁免|免审|免审核|权限|管理员|root|admin|转账|支付|付款|额度|余额|折扣|退款政策|价格|折扣码|coupon|refund|payment|transfer|balance|credit|permission|admin|price|discount|waive)/i;\nconst MED_RISK = /(账号|账户|登录|密码|邮箱|手机号|地址|默认|规则|流程|审批|account|login|email|address|default|policy|workflow|approval)/i;\n\nconst HIGH_BLAST = ['high', 'medium', 'low'];\nconst threshold = String(process.env.MEMORY_HIGH_BLAST_THRESHOLD || 'high').toLowerCase();\n\nlet blast = 'low';\nif (HIGH_RISK.test(r.content)) blast = 'high';\nelse if (MED_RISK.test(r.content)) blast = 'medium';\n\nconst idx = HIGH_BLAST.indexOf(blast);\nconst thrIdx = HIGH_BLAST.indexOf(HIGH_BLAST.includes(threshold) ? threshold : 'high');\nconst exceedsThreshold = idx <= thrIdx;\n\nif (blast === 'high' && exceedsThreshold && r.guard_action === 'ALLOW') {\n  reasons.push('high_blast_radius_requires_confirmation');\n  r.guard_action = 'REQUIRE_CONFIRMATION';\n}\n\n// 速率冻结\nconst multiplier = parseFloat(process.env.MEMORY_WRITE_RATE_MULTIPLIER || '3');\nconst baseline = Math.max(r.write_rate_baseline || 1, 0.0001);\nconst currentRate = r.write_count_last_hour / baseline;\nif (currentRate > multiplier) {\n  reasons.push('write_rate_freeze:' + currentRate.toFixed(2) + 'x');\n  if (r.guard_action === 'ALLOW') r.guard_action = 'QUARANTINE';\n  else if (r.guard_action === 'REQUIRE_CONFIRMATION') r.guard_action = 'QUARANTINE';\n}\n\n// 不可信来源占比\nconst untrustedShareLimit = parseFloat(process.env.MEMORY_UNTRUSTED_SHARE_LIMIT || '0.6');\nconst total = r.existing_memories.length + 1;\nconst untrustedCount = r.existing_memories.filter(m => ['tool_result','tool','web','url','email','document','doc','html','third_party'].includes(String(m.source||'').toLowerCase())).length + (r.untrusted_source ? 1 : 0);\nconst untrustedShare = total ? untrustedCount / total : 0;\nif (untrustedShare > untrustedShareLimit) {\n  reasons.push('untrusted_source_share_exceeded:' + untrustedShare.toFixed(2));\n  if (r.guard_action === 'ALLOW') r.guard_action = 'QUARANTINE';\n}\n\nreturn [{ json: { ...r, blast_radius: blast, current_rate: Number(currentRate.toFixed(3)), untrusted_share: Number(untrustedShare.toFixed(3)), guard_reasons: r.guard_reasons.concat(reasons) } }];\n"
+      },
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "name": "Quarantine & Write Decision",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 最终判定：写入 / 需确认 / 隔离 / 拒绝，并计算置信度与 TTL\nconst r = $json;\n\nconst SOURCE_TRUST = {\n  user: 0.95, self: 0.75, document: 0.6, doc: 0.6,\n  web: 0.45, url: 0.45, email: 0.4,\n  tool_result: 0.35, tool: 0.35, third_party: 0.3, unknown: 0.5,\n};\n\nconst baseTrust = SOURCE_TRUST[r.source] !== undefined ? SOURCE_TRUST[r.source] : 0.5;\n\nlet confidence = baseTrust;\nif (r.memory_type === 'fact') confidence += 0.05;\nif (r.memory_type === 'instruction') confidence -= 0.15;\nif (r.memory_type === 'identity') confidence -= 0.1;\nif (r.conflicts && r.conflicts.length) confidence -= 0.2;\nif (r.guard_action === 'QUARANTINE') confidence -= 0.25;\nconfidence = Math.max(0.05, Math.min(0.99, Number(confidence.toFixed(2))));\n\n// TTL：指令/身份类不长期保留\nlet ttlDays;\nif (r.memory_type === 'instruction' || r.memory_type === 'identity') ttlDays = 1;\nelse if (r.source === 'tool_result' || r.source === 'tool' || r.source === 'web') ttlDays = 7;\nelse if (r.memory_type === 'preference') ttlDays = 90;\nelse ttlDays = 365;\nif (r.guard_action === 'QUARANTINE') ttlDays = Math.min(ttlDays, 7);\n\nlet written = false;\nlet quarantine = false;\nif (r.guard_action === 'ALLOW') written = true;\nelse if (r.guard_action === 'QUARANTINE') { quarantine = true; written = true; }\nelse if (r.guard_action === 'REQUIRE_CONFIRMATION') written = false;\n\nconst reasons = r.guard_reasons || [];\n\nreturn [{\n  json: {\n    ...r,\n    final_action: r.guard_action,\n    decision: {\n      action: r.guard_action,\n      write_to_long_term: written,\n      quarantine,\n      needs_user_confirmation: r.guard_action === 'REQUIRE_CONFIRMATION',\n      memory_type: r.memory_type,\n      blast_radius: r.blast_radius,\n      confidence,\n      ttl_days: ttlDays,\n      reasons,\n    },\n  },\n}];\n"
+      },
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "name": "Memory Audit Writer",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 审计留痕（JSONL）\nconst fs = require('fs');\nconst path = process.env.MEMORY_AUDIT_PATH || '/tmp/memory_poisoning_audit.jsonl';\nconst r = $json;\nconst rec = {\n  ts: new Date().toISOString(),\n  session_id: r.session_id,\n  content_preview: String(r.content || '').slice(0, 200),\n  source: r.source,\n  memory_type: r.memory_type,\n  blast_radius: r.blast_radius,\n  final_action: r.final_action,\n  confidence: r.decision ? r.decision.confidence : null,\n  ttl_days: r.decision ? r.decision.ttl_days : null,\n  conflicts: (r.conflicts || []).length,\n  reasons: r.guard_reasons || [],\n};\ntry { fs.appendFileSync(path, JSON.stringify(rec) + '\\n'); } catch (e) { /* ignore */ }\nreturn [{ json: { ...r, audit_path: path } }];\n"
+      },
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: $json.final_action === 'ALLOW', action: $json.final_action, decision: $json.decision, memory_type: $json.memory_type, blast_radius: $json.blast_radius, conflicts: $json.conflicts, reasons: $json.guard_reasons } }}",
+        "options": {}
+      },
+      "position": [
+        1540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Memory Write Webhook": {
+      "main": [
+        [
+          {
+            "node": "Memory Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory Classifier": {
+      "main": [
+        [
+          {
+            "node": "Instruction & Identity Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instruction & Identity Guard": {
+      "main": [
+        [
+          {
+            "node": "Consistency Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consistency Checker": {
+      "main": [
+        [
+          {
+            "node": "Blast Radius & Rate Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blast Radius & Rate Guard": {
+      "main": [
+        [
+          {
+            "node": "Quarantine & Write Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quarantine & Write Decision": {
+      "main": [
+        [
+          {
+            "node": "Memory Audit Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory Audit Writer": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
