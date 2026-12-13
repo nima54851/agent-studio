@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T12:01:08.932349+08:00",
-  "uptime": "up 25 weeks, 1 day, 18 hours, 42 minutes",
+  "generated_at": "2026-12-14T00:26:50.666165+08:00",
+  "uptime": "up 25 weeks, 2 days, 7 hours, 8 minutes",
   "git": {
     "branch": "main",
     "commit": "8c36848",
@@ -35,21 +35,21 @@
       "name": "github_pages",
       "port": null,
       "url": "https://nima54851.github.io/agent-studio/",
-      "status": "up"
+      "status": "down"
     }
   ],
   "system": {
     "disk": {
       "total": "40G",
-      "used": "34G",
+      "used": "33G",
       "free": "4.6G",
       "pct": "88%"
     },
     "memory": {
       "total": "3.6Gi",
-      "used": "1.6Gi",
-      "free": "794Mi",
-      "avail": "2.0Gi"
+      "used": "2.0Gi",
+      "free": "636Mi",
+      "avail": "1.6Gi"
     }
   }
 }
