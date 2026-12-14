@@ -69,6 +69,7 @@ A curated, **production-ready** collection of tools, workflows, and skill templa
 | **AI Prompt Injection Defense** | 提示注入防御：来源标记 + 分层隔离 + 注入检测 + 工具鉴权 + 输出验证 | `skills/ai-prompt-injection-defense/` |
 | **AI Hallucination Guard** | 防幻觉护栏：检索接地 + 主张拆解 + 数值/日期核验 + 引用校验 + 拒答降级 | `skills/ai-hallucination-guard/` |
 | **AI Memory Poisoning Defense** | 记忆投毒防御：写入分类 + 指令来源检测 + 一致性校验 + 影响面评估 + 速率冻结 + 隔离回滚 | `skills/ai-memory-poisoning-defense/` |
+| **AI RAG Poisoning Defense** | 检索投毒防御：入库门控 + 外链/权限声明抽取 + 分片一致性 + 排序异常检测 + 来源多样性 + 引用溯源 | `skills/ai-rag-poisoning-defense/` |
 | **Video Processing** | FFmpeg AI processing — auto-captions, vertical crop, multi-platform output | `skills/video-processing-automation/` |
 | **Database Migration** | AI SQL migration — schema diff, zero-downtime, rollback, data校验 | `skills/database-migration-automation/` |
 | **Sentiment Analysis** | Real-time sentiment analysis — multi-language, topic extraction, urgency alerts | `skills/sentiment-analysis-automation/` |
