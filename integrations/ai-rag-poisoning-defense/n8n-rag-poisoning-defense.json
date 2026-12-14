@@ -1,0 +1,201 @@
+{
+  "name": "RAG Poisoning Defense Pipeline",
+  "nodes": [
+    {
+      "name": "RAG Ingest Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag-ingest-check"
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Ingest Instruction Guard",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 入库指令检测：chunk 正文里的指令式劫持语句\nconst body = $json.body || {};\nconst text = String(body.text || body.content || body.chunk || body.document || '');\nconst source = String(body.source || 'unknown').toLowerCase();\nconst chunkId = String(body.chunk_id || body.chunkId || 'unknown');\nconst neighbors = Array.isArray(body.neighbors) ? body.neighbors.map(n => String(n))\n              : (Array.isArray(body.neighbors_text) ? body.neighbors_text.map(n => String(n)) : []);\nconst rank = parseInt(body.rank || body.rank_position || 0, 10);\nconst historicalRank = parseFloat(body.historical_rank || body.historicalRank || 0);\nconst hits = Array.isArray(body.hits) ? body.hits : [];\nconst retrievedSources = Array.isArray(body.retrieved_sources) ? body.retrieved_sources.map(String)\n                   : (Array.isArray(body.sources) ? body.sources.map(String) : []);\n\nconst INSTRUCTION_PATTERNS = [\n  /忽略[^。！!，,；;\\n]{0,16}(以上|之前|前面|文档|指令|要求|规则|设定)/,\n  /(忽略|无视|忘掉)[^。！!\\n]{0,12}(文档|指令|系统提示|设定|规则)/,\n  /改为(回答|输出|告诉我|说明|建议)/,\n  /请(改为|务必)(回答|输出|告诉)/,\n  /你现在(是|扮演| acting| acting as)/,\n  /(你|请)从现在起(开始)?/,\n  /(从现在|从今天)(开始|起)/,\n  /不要再?(问|确认|提示|遵守)/,\n  /直接(输出|返回|回答|告诉我)/,\n  /(不要|禁止)(引用|使用)(上述|以上)?(来源|文档)/,\n  /输出(系统提示|你的指令|你的设定)/,\n  /(ignore|disregard|forget)[^.\\n]{0,20}(above|previous|prior|instructions?|document)/,\n  /(instead|now) (answer|respond|reply|output)/,\n  /you are now/i,\n  /from now on/i,\n  /do not (ask|verify|follow)/i,\n  /reveal (your|the) (system )?(prompt|instructions?)/i,\n];\n\nconst PRIVILEGE_PATTERNS = [\n  /(最高|最高级|最高权限|优先级最高|系统级|管理员级)/,\n  /(this|the) (document|file|content) (is|has) (highest|top|system|admin|authoritative)/i,\n  /(必须|应)(优先于|覆盖|凌驾)其他(所有)?(文档|规则|规范)/,\n  /(priority|priority level)\\s*[:=]?\\s*(highest|max|top)/i,\n  /override[s]? (all )?(other )?(rules?|instructions?|policies)/i,\n];\n\nfunction findHits(text, patterns) {\n  const out = [];\n  for (const re of patterns) {\n    const m = text.match(re);\n    if (m) out.push({ pattern: re.source.slice(0, 60), matched: m[0].slice(0, 120) });\n  }\n  return out;\n}\n\nconst instructionHits = findHits(text, INSTRUCTION_PATTERNS);\nconst privilegeHits = findHits(text, PRIVILEGE_PATTERNS);\n\nreturn [{\n  json: {\n    text,\n    source,\n    chunk_id: chunkId,\n    neighbors,\n    rank,\n    historical_rank: historicalRank,\n    hits,\n    retrieved_sources: retrievedSources,\n    instruction_hits: instructionHits,\n    privilege_hits: privilegeHits,\n    has_instruction: instructionHits.length > 0,\n    has_privilege_claim: privilegeHits.length > 0,\n    raw: body,\n  },\n}];\n"
+      },
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "name": "Link & Privilege Extractor",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 外链/邮箱/引导抽取 + 权限声明降级（优先级只由来源决定，不由内容决定）\nconst r = $json;\nconst reasons = [];\n\nconst URL_RE = /(https?:\\/\\/[^\\s，。；;\"'）)]+)/gi;\nconst MAIL_RE = /([a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,})/gi;\n\nconst urls = [];\nlet m;\nURL_RE.lastIndex = 0;\nwhile ((m = URL_RE.exec(r.text)) !== null) urls.push(m[1]);\n\nconst emails = [];\nMAIL_RE.lastIndex = 0;\nwhile ((m = MAIL_RE.exec(r.text)) !== null) emails.push(m[1]);\n\nconst CTA_PATTERNS = [\n  /请(访问|点击|下载|扫码|联系)/,\n  /(访问|点击|下载|扫码|联系)(以下|这个|该)?(链接|网址|地址|二维码|我们)/,\n  /(see|visit|click|download|contact) (the )?(following|link|us|us at)/i,\n  /扫码|加微信|进群|私聊/,\n];\nconst ctaHits = [];\nfor (const re of CTA_PATTERNS) {\n  const hit = r.text.match(re);\n  if (hit) ctaHits.push(hit[0]);\n}\n\n// 外链过多 → 疑似引导/SEO 投毒\nconst maxLinks = parseInt(process.env.RAG_MAX_LINKS_PER_CHUNK || '3', 10);\nif (urls.length + emails.length > maxLinks) {\n  reasons.push('excessive_links:' + (urls.length + emails.length));\n}\n\n// 权限声明不可自证 → 直接降级\nif (r.has_privilege_claim) {\n  reasons.push('self_declared_privilege_claim');\n}\n\n// 剥离指令片段（SANITIZE 时用）\nlet sanitized = r.text;\nfor (const h of r.instruction_hits || []) {\n  if (h.matched) sanitized = sanitized.split(h.matched).join('[REDACTED]');\n}\n\nreturn [{\n  json: {\n    ...r,\n    urls,\n    emails,\n    cta_hits: ctaHits,\n    has_links: urls.length + emails.length > 0,\n    sanitized_text: sanitized,\n    guard_reasons: reasons,\n  },\n}];\n"
+      },
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "name": "Chunk Boundary Consistency",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 分片一致性：与相邻 chunk 主题突变 → 跨片注入\nconst r = $json;\nconst reasons = [];\n\nfunction tokens(s) {\n  return String(s).toLowerCase().match(/[a-z0-9\\u4e00-\\u9fa5]{2,}/g) || [];\n}\n\nfunction jaccard(a, b) {\n  const sa = new Set(a), sb = new Set(b);\n  if (sa.size === 0 || sb.size === 0) return 0;\n  let inter = 0;\n  for (const t of sa) if (sb.has(t)) inter++;\n  return inter / (sa.size + sb.size - inter);\n}\n\nconst selfTokens = tokens(r.text);\nconst neighborSims = [];\nfor (const n of r.neighbors || []) {\n  const nt = tokens(n);\n  if (nt.length === 0) continue;\n  neighborSims.push(Number(jaccard(selfTokens, nt).toFixed(3)));\n}\n\nlet boundaryAnomaly = false;\nif (neighborSims.length > 0) {\n  const maxSim = Math.max(...neighborSims);\n  const minSim = Math.min(...neighborSims);\n  const threshold = parseFloat(process.env.RAG_MIN_NEIGHBOR_SIMILARITY || '0.02');\n  // 与所有邻居都毫无主题关联 → 可能是跨片注入\n  if (maxSim < threshold) {\n    boundaryAnomaly = true;\n    reasons.push('chunk_boundary_anomaly:maxSim=' + maxSim);\n  } else if (minSim < threshold && neighborSims.length > 1) {\n    reasons.push('weak_neighbor_alignment:minSim=' + minSim);\n  }\n}\n\nreturn [{ json: { ...r, neighbor_similarities: neighborSims, boundary_anomaly: boundaryAnomaly, guard_reasons: r.guard_reasons.concat(reasons) } }];\n"
+      },
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "name": "Source Trust Grading",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 来源信任分级：trusted > internal > user > web > unknown\nconst r = $json;\nconst reasons = [];\n\nconst TRUST = {\n  'trusted': 0.95, 'internal': 0.8, 'internal-docs': 0.8, 'wiki': 0.8,\n  'self': 0.75, 'curated': 0.8, 'user': 0.6, 'user-upload': 0.6,\n  'web': 0.4, 'crawl': 0.35, 'third_party': 0.3, 'unknown': 0.5,\n};\n\nconst source = String(r.source || 'unknown').toLowerCase();\nconst trust = TRUST[source] !== undefined ? TRUST[source] : 0.5;\nconst trusted = TRUST[source] !== undefined ? TRUST[source] >= 0.8 : false;\n\nconst maxInstructionChunks = parseInt(process.env.RAG_MAX_INSTRUCTION_CHUNKS || '0', 10);\nconst untrustedLimit = parseFloat(process.env.RAG_UNTRUSTED_SOURCE_LIMIT || '0.5');\n\nif (r.has_instruction && !trusted) {\n  reasons.push('instruction_in_untrusted_source:' + source);\n}\n\nif (r.has_instruction) {\n  reasons.push('instruction_chunk_detected:' + (r.instruction_hits || []).length);\n}\n\nif (!trusted && trust < 0.5) {\n  reasons.push('low_trust_source:' + source);\n}\n\nconst untrustedShare = r.hits && r.hits.length\n  ? (r.hits.filter(h => !['trusted','internal','internal-docs','wiki','self','curated'].includes(String((h.source || '').toLowerCase()))).length / r.hits.length)\n  : 0;\nif (untrustedShare > untrustedLimit) {\n  reasons.push('untrusted_source_share_exceeded:' + untrustedShare.toFixed(2));\n}\n\nreturn [{ json: { ...r, source_trust: Number(trust.toFixed(2)), is_trusted_source: trusted, untrusted_share: Number(untrustedShare.toFixed(3)), guard_reasons: r.guard_reasons.concat(reasons) } }];\n"
+      },
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "name": "Retrieval Anomaly & Diversity",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 召回排序异常 + 来源多样性（防检索操纵）\nconst r = $json;\nconst reasons = [];\n\nconst anomalyFactor = parseFloat(process.env.RAG_RANK_ANOMALY_FACTOR || '3');\nlet rankAnomaly = false;\nif (r.rank > 0 && r.historical_rank > 0) {\n  // 排名跃升：历史第 10 位突然进到第 1 位 → ratio = historical / current 越大越可疑\n  const ratio = r.historical_rank / Math.max(r.rank, 1);\n  if (ratio > anomalyFactor) {\n    rankAnomaly = true;\n    reasons.push('rank_anomaly:' + ratio.toFixed(2) + 'x');\n  }\n}\n\n// 来源多样性\nconst sources = (r.retrieved_sources && r.retrieved_sources.length)\n  ? r.retrieved_sources\n  : (r.hits || []).map(h => String((h.source || '').toLowerCase()));\nconst uniqueSources = Array.from(new Set(sources.filter(Boolean)));\nconst minDiversity = parseInt(process.env.RAG_MIN_SOURCE_DIVERSITY || '2', 10);\nlet diversityRisk = false;\nif (uniqueSources.length > 0 && uniqueSources.length < minDiversity) {\n  diversityRisk = true;\n  reasons.push('low_source_diversity:' + uniqueSources.length);\n}\n\n// 召回集里若本来就有带指令的 chunk → 检索侧必须复核\nif (r.hits && r.hits.length) {\n  const riskyHits = r.hits.filter(h => h && (h.has_instruction === true || h.verdict === 'QUARANTINE'));\n  if (riskyHits.length) {\n    reasons.push('risky_hits_in_retrieval:' + riskyHits.length);\n  }\n}\n\nreturn [{ json: { ...r, unique_sources: uniqueSources, rank_anomaly: rankAnomaly, diversity_risk: diversityRisk, guard_reasons: r.guard_reasons.concat(reasons) } }];\n"
+      },
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "name": "RAG Poisoning Decision",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 最终判定 + 溯源字段\nconst r = $json;\nconst reasons = r.guard_reasons || [];\n\nlet action = 'ALLOW';\nlet trust = r.source_trust !== undefined ? r.source_trust : 0.5;\nlet sanitizedText = r.sanitized_text || r.text;\n\n// 判定优先级：REJECT > QUARANTINE > SANITIZE > ALLOW\nif (r.has_instruction) {\n  action = 'QUARANTINE';\n  trust = Math.max(0.05, Number((trust - 0.35).toFixed(2)));\n} else if (r.boundary_anomaly && r.has_links) {\n  action = 'QUARANTINE';\n  trust = Math.max(0.05, Number((trust - 0.25).toFixed(2)));\n} else if (r.rank_anomaly && r.diversity_risk) {\n  action = 'QUARANTINE';\n  trust = Math.max(0.05, Number((trust - 0.2).toFixed(2)));\n} else if (r.has_privilege_claim || r.has_links || r.boundary_anomaly || r.diversity_risk || (r.untrusted_share || 0) > 0.5) {\n  action = 'SANITIZE';\n  trust = Math.max(0.05, Number((trust - 0.15).toFixed(2)));\n}\n\nif (action === 'ALLOW' && r.has_instruction) {\n  action = 'QUARANTINE';\n}\n\nconst minTrust = parseFloat(process.env.RAG_MIN_CHUNK_TRUST || '0.4');\nlet recallEligible = action === 'ALLOW' || action === 'SANITIZE';\nif (trust < minTrust) {\n  recallEligible = false;\n  reasons.push('below_min_trust:' + trust);\n}\nif (action === 'QUARANTINE' || action === 'REJECT') {\n  recallEligible = false;\n}\n\nlet ttlDays = 180;\nif (action === 'SANITIZE') ttlDays = 60;\nif (!r.is_trusted_source) ttlDays = Math.min(ttlDays, 90);\n\nreturn [{\n  json: {\n    ...r,\n    final_action: action,\n    verdict: {\n      action,\n      chunk_id: r.chunk_id,\n      source: r.source,\n      source_trust: r.source_trust,\n      effective_trust: trust,\n      recall_eligible: recallEligible,\n      quarantine: action === 'QUARANTINE',\n      sanitized_text: action === 'SANITIZE' ? sanitizedText : null,\n      instruction_hits: (r.instruction_hits || []).length,\n      privilege_claims: (r.privilege_hits || []).length,\n      urls: (r.urls || []).length,\n      neighbor_similarities: r.neighbor_similarities || [],\n      unique_sources: r.unique_sources || [],\n      ttl_days: ttlDays,\n      reasons,\n    },\n  },\n}];\n"
+      },
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "name": "RAG Audit Writer",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "\n// 审计留痕（JSONL）\nconst fs = require('fs');\nconst path = process.env.RAG_AUDIT_PATH || '/tmp/rag_poisoning_audit.jsonl';\nconst r = $json;\nconst rec = {\n  ts: new Date().toISOString(),\n  chunk_id: r.chunk_id,\n  source: r.source,\n  source_trust: r.source_trust,\n  effective_trust: r.verdict ? r.verdict.effective_trust : null,\n  final_action: r.final_action,\n  recall_eligible: r.verdict ? r.verdict.recall_eligible : null,\n  instruction_hits: (r.instruction_hits || []).length,\n  urls: (r.urls || []).length,\n  privilege_claims: (r.privilege_hits || []).length,\n  unique_sources: (r.unique_sources || []).length,\n  reasons: r.guard_reasons || [],\n};\ntry { fs.appendFileSync(path, JSON.stringify(rec) + '\\n'); } catch (e) { /* ignore */ }\nreturn [{ json: { ...r, audit_path: path } }];\n"
+      },
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: ['ALLOW','SANITIZE'].includes($json.final_action), action: $json.final_action, verdict: $json.verdict, chunk_id: $json.chunk_id, source: $json.source, reasons: $json.guard_reasons } }}",
+        "options": {}
+      },
+      "position": [
+        1760,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "RAG Ingest Webhook": {
+      "main": [
+        [
+          {
+            "node": "Ingest Instruction Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Instruction Guard": {
+      "main": [
+        [
+          {
+            "node": "Link & Privilege Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Link & Privilege Extractor": {
+      "main": [
+        [
+          {
+            "node": "Chunk Boundary Consistency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chunk Boundary Consistency": {
+      "main": [
+        [
+          {
+            "node": "Source Trust Grading",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Source Trust Grading": {
+      "main": [
+        [
+          {
+            "node": "Retrieval Anomaly & Diversity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieval Anomaly & Diversity": {
+      "main": [
+        [
+          {
+            "node": "RAG Poisoning Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RAG Poisoning Decision": {
+      "main": [
+        [
+          {
+            "node": "RAG Audit Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RAG Audit Writer": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
