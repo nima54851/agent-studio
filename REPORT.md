@@ -1,55 +1,55 @@
-# 📊 GitHub Trending Report — 2026-12-27
+# 📊 GitHub Trending Report — 2026-12-28
 
 ## 🤖 AI/ML 热门
 
 | # | 项目 | ⭐ | 🍴 | 简介 |
 |---|------|----|----|------|
-| 1 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | 188,751 | 45,749 | AutoGPT gives you a team of AI experts f |
-| 2 | [f/prompts.chat](https://github.com/f/prompts.chat) | 181,633 | 22,958 | f.k.a. Awesome ChatGPT Prompts. Share, d |
-| 3 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 124,260 | 10,992 | Persistent Context Across Sessions for E |
-| 4 | [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | 110,564 | 17,106 | Implement a ChatGPT-like LLM in PyTorch  |
-| 5 | [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) | 102,513 | 14,891 | real time face swap and one-click video  |
-| 6 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 96,452 | 12,991 | 🙌 OpenHands: AI-Driven Development |
-| 7 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 87,912 | 7,810 | The #1 agentic social search engine. AI  |
-| 8 | [usestrix/strix](https://github.com/usestrix/strix) | 82,454 | 9,711 | Open-source AI penetration testing tool  |
+| 1 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | 188,790 | 45,749 | AutoGPT gives you a team of AI experts f |
+| 2 | [f/prompts.chat](https://github.com/f/prompts.chat) | 181,690 | 22,971 | f.k.a. Awesome ChatGPT Prompts. Share, d |
+| 3 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 124,368 | 11,018 | Persistent Context Across Sessions for E |
+| 4 | [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | 110,622 | 17,119 | Implement a ChatGPT-like LLM in PyTorch  |
+| 5 | [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) | 102,766 | 14,925 | real time face swap and one-click video  |
+| 6 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 96,547 | 13,008 | 🙌 OpenHands: AI-Driven Development |
+| 7 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 88,230 | 7,847 | The #1 agentic social search engine. AI  |
+| 8 | [usestrix/strix](https://github.com/usestrix/strix) | 82,841 | 9,777 | Open-source AI penetration testing tool  |
 
 ## 🐍 Python 新势力
 
 | # | 项目 | ⭐ | 🍴 | 简介 |
 |---|------|----|----|------|
-| 1 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 506,496 | 57,812 | A collective list of free APIs |
-| 2 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 404,404 | 67,432 | :books: Freely available programming boo |
-| 3 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 381,574 | 59,610 | Learn how to design large-scale systems. |
-| 4 | [vinta/awesome-python](https://github.com/vinta/awesome-python) | 342,717 | 29,285 | The definitive list that answers "I want |
-| 5 | [practical-tutorials/project-based-learning](https://github.com/practical-tutorials/project-based-learning) | 292,397 | 36,983 | Curated list of project-based tutorials |
-| 6 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 276,509 | 63,516 | The agent that grows with you |
-| 7 | [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | 227,024 | 51,409 | All Algorithms implemented in Python |
-| 8 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | 218,687 | 19,408 | A feature-rich command-line audio/video  |
+| 1 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 506,749 | 57,877 | A collective list of free APIs |
+| 2 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 404,485 | 67,443 | :books: Freely available programming boo |
+| 3 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 381,787 | 59,642 | Learn how to design large-scale systems. |
+| 4 | [vinta/awesome-python](https://github.com/vinta/awesome-python) | 342,977 | 29,283 | The definitive list that answers "I want |
+| 5 | [practical-tutorials/project-based-learning](https://github.com/practical-tutorials/project-based-learning) | 292,499 | 36,997 | Curated list of project-based tutorials |
+| 6 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 276,762 | 63,618 | The agent that grows with you |
+| 7 | [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python) | 227,048 | 51,419 | All Algorithms implemented in Python |
+| 8 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | 218,981 | 19,442 | A feature-rich command-line audio/video  |
 
 ## 🔥 全站上升项目
 
 | # | 项目 | ⭐ | 🍴 | 简介 |
 |---|------|----|----|------|
-| 1 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 571,296 | 53,230 | Master programming by recreating your fa |
-| 2 | [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 559,150 | 39,326 | 😎 Awesome lists about all kinds of inter |
-| 3 | [morluto/rea](https://github.com/morluto/rea) | 511,958 | 121,567 | Reverse engineer anything, Reimagine eve |
-| 4 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 506,496 | 57,812 | A collective list of free APIs |
-| 5 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460,614 | 46,891 | freeCodeCamp.org's open-source codebase  |
-| 6 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 404,404 | 67,432 | :books: Freely available programming boo |
-| 7 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396,892 | 83,308 | The AI that really does things. Any OS.  |
-| 8 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 381,574 | 59,610 | Learn how to design large-scale systems. |
-| 9 | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | 374,631 | 45,559 | Interactive roadmaps, guides and other e |
-| 10 | [jwasham/coding-interview-university](https://github.com/jwasham/coding-interview-university) | 366,182 | 85,227 | A complete computer science study plan t |
+| 1 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 571,628 | 53,251 | Master programming by recreating your fa |
+| 2 | [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 559,725 | 39,348 | 😎 Awesome lists about all kinds of inter |
+| 3 | [morluto/rea](https://github.com/morluto/rea) | 513,151 | 121,693 | Reverse engineer anything, Reimagine eve |
+| 4 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 506,749 | 57,877 | A collective list of free APIs |
+| 5 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460,651 | 46,897 | freeCodeCamp.org's open-source codebase  |
+| 6 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 404,485 | 67,443 | :books: Freely available programming boo |
+| 7 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396,946 | 83,314 | The AI that really does things. Any OS.  |
+| 8 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 381,787 | 59,642 | Learn how to design large-scale systems. |
+| 9 | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | 374,693 | 45,562 | Interactive roadmaps, guides and other e |
+| 10 | [jwasham/coding-interview-university](https://github.com/jwasham/coding-interview-university) | 366,200 | 85,225 | A complete computer science study plan t |
 
 ## 🆕 近期新项目
 
 | # | 项目 | ⭐ | 🍴 | 简介 |
 |---|------|----|----|------|
-| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | 44,788 | 7,397 | The #1 open-source alternative to OpenAI |
-| 2 | [anthropics/rattle](https://github.com/anthropics/rattle) | 33,618 | 2,861 | — |
-| 3 | [the-shop/mitnc](https://github.com/the-shop/mitnc) | 25,282 | 723 | MIT + NO CLAUDE License (MITNC-1.0): MIT |
-| 4 | [jonathanmuller/NoModem](https://github.com/jonathanmuller/NoModem) | 11,949 | 1,633 | LTE on a $5 ESP32-S3: no modem chip, no  |
-| 5 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | 8,960 | 1,347 | The best open-source alternative to Open |
-| 6 | [azakhary/humanoit](https://github.com/azakhary/humanoit) | 8,100 | 1,183 | Open-source 3D character editor for body |
+| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | 45,695 | 7,513 | The #1 open-source alternative to OpenAI |
+| 2 | [anthropics/rattle](https://github.com/anthropics/rattle) | 33,925 | 2,903 | — |
+| 3 | [the-shop/mitnc](https://github.com/the-shop/mitnc) | 25,647 | 733 | MIT + NO CLAUDE License (MITNC-1.0): MIT |
+| 4 | [jonathanmuller/NoModem](https://github.com/jonathanmuller/NoModem) | 12,131 | 1,659 | LTE on a $5 ESP32-S3: no modem chip, no  |
+| 5 | [fursonek/smooth](https://github.com/fursonek/smooth) | 9,506 | 991 | A bar, home panel, Start and window swit |
+| 6 | [azakhary/humanoit](https://github.com/azakhary/humanoit) | 8,340 | 1,226 | Open-source 3D character editor for body |
 
-*Generated by agent-studio · 2026-12-27T06:56:42.992905*
+*Generated by agent-studio · 2026-12-28T07:52:56.359426*
